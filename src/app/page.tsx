@@ -5,13 +5,15 @@ import AboutUs from '@/sections/AboutUs/AboutUs';
 import BrandsRepair from '@/sections/BrandsRepair/BrandsRepair';
 import ServiceRequest from '@/sections/ServiceRequest/ServiceRequest';
 import Pricing from '@/sections/Pricing/Pricing';
+import {getBookingOptions} from "@/lib/booking-options";
 
-export default function Home() {
+export default async function Home() {
+    const {applianceTypes} = await getBookingOptions();
   return (
     <main id={'main'}>
       <HeroHome />
       <div className="service-wrapper">
-        <OurServices />
+        <OurServices applianceTypes={applianceTypes} />
       </div>
       <AboutUs />
       <div className="pricing-wrapper">

@@ -1,4 +1,4 @@
-@media (min-width: 1000px) {
+@media (min-width: 1201px) {
   .navbar {
     padding: 0;
   }
@@ -25,14 +25,16 @@
     font-size: 19px;
     font-weight: 400;
     color: var(--appliance-text);
-    transition: 0.5 ease;
+    transition: color 0.5s ease;
   }
 
   .navbar .navlink i,
   .navbar .navlink:focus i {
-    font-size: 12;
+    font-size: 12px;
     line-height: 0;
     margin-left: 5px;
+    padding-top: 5px;
+    padding-left: 2px;
   }
 
   .navbar .navlink:hover,
@@ -40,7 +42,6 @@
   .navbar .active:focus,
   .navbar li:hover > .navlink {
     color: var(--appliance-primary);
-    transition: 0.5s ease;
   }
 
   .navbar .nav-item .navlink.active {
@@ -54,75 +55,76 @@
     border-radius: 4px;
     color: #fff;
   }
-  .navbar .navlink i {
-    font-size: 12px;
-    padding-top: 5px;
-    padding-left: 2px;
-  }
+
   .navbar .dropdown {
     position: relative;
-    display: inline-block;
   }
+
   .navbar .dropdown-content {
-    /* display: none; */
-    flex-direction: column;
     position: absolute;
-    top: 140%;
-    background-color: white;
-    width: 16vw;
-    min-width: 230px;
-    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
-    z-index: 1;
-    padding: 0;
-    height: 0;
+    top: 100%;
+    left: calc(50% + min(11vw, 160px));
+    z-index: 10;
+    width: min(640px, calc(100vw - 48px));
+    max-height: min(65vh, calc(100dvh - 110px));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    align-items: stretch;
+    gap: 6px 16px;
+    padding: 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--appliance-black);
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 16px;
+    box-shadow: 0 18px 45px rgb(11 26 58 / 24%);
     opacity: 0;
-    overflow: hidden;
-    transition: height 0.8s ease, opacity 0.8s ease;
-    border-top: 2px solid var(--appliance-primary);
-    background-color: #0a1936;
-    line-height: 30px;
-    padding: 10px 25px 10px;
-  }
-  .dropdown-content li {
-    padding: 10px;
-    text-align: left;
-    width: 100%;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .dropdown-content li a {
-    /* height: 0; */
-    color: var(--appliance-white);
-    font-size: 18px;
-    font-weight: 500;
-    padding: 10px 0 12px;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-50%) scale(0.94);
+    transform-origin: top center;
+    transition:
+      transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 180ms ease,
+      visibility 0s linear 220ms;
   }
 
-  .dropdown-content li a:hover {
-    /* background-color: #f1f1f1; */
-    color: var(--appliance-primary);
-    transition: all 0.5s ease;
-  }
-
-  .dropdown:hover .dropdown-content {
-    height: 54vh;
+  .navbar .dropdown:hover .dropdown-content,
+  .navbar .dropdown:focus-within .dropdown-content {
     opacity: 1;
-    overflow: visible;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) scale(1);
+    transition-delay: 0s;
+  }
+
+  .navbar .dropdown-content a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    color: var(--appliance-white);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .navbar .dropdown-content a:hover,
+  .navbar .dropdown-content a:focus-visible,
+  .navbar .dropdown-content a.active {
+    background: rgb(0 167 235 / 15%);
+    color: #6ddaff;
   }
 }
-
-/* @media (min-width: 1280px) and (max-width: 1366px) {
-  .navbar .dropdown .dropdown ul {
-    left: -90%;
-  }
-  .navbar .dropdown .dropdown:hover ul {
-    left: -100%;
-  }
-} */
 
 .mobile-nav-toggle {
   display: none;
 }
-@media (max-width: 1000px) {
+
+@media (max-width: 1200px) {
   .navbar {
     padding: 0;
     z-index: 9997;
@@ -152,5 +154,11 @@
     color: #171717;
     white-space: nowrap;
     transition: 0.3s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .dropdown-content {
+    transition: none;
   }
 }

@@ -1,51 +1,100 @@
 .brands {
-  background-color: #eaedf3;
-  padding: 120px 0 190px;
+  background: linear-gradient(180deg, #f5f8fc, #eaf0f8);
+  padding-block: clamp(56px, 8vw, 112px);
 }
 
 .brands-title {
-  margin-bottom: 49px;
+  margin-bottom: clamp(24px, 4vw, 40px);
 }
-.brands-items {
+
+.brands-slider {
+  --brand-gap: clamp(10px, 1.4vw, 18px);
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 15px;
+  gap: var(--brand-gap);
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 clamp(16px, 4vw, 58px),
+    #000 calc(100% - clamp(16px, 4vw, 58px)),
+    transparent
+  );
 }
+
+.brands-track {
+  display: flex;
+  width: max-content;
+  gap: var(--brand-gap);
+  margin: 0;
+  padding: 0;
+  padding-inline-end: var(--brand-gap);
+  list-style: none;
+  animation: brands-scroll 54s linear infinite;
+}
+
+.brands-track:nth-child(2) {
+  animation-direction: reverse;
+}
+
 .brands-item {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  background-color: #fff;
-  padding: 15px;
-  min-height: 120px;
-  border-radius: 5px;
+  width: clamp(136px, 16vw, 208px);
+  min-height: clamp(86px, 9vw, 114px);
+  padding: 16px;
+  border: 1px solid #dce5f0;
+  border-radius: 14px;
+  background: var(--appliance-white);
 }
-.brands-item:nth-child(n + 13) {
-  grid-column: span 2;
+
+.brands-item-name {
+  color: var(--appliance-black);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 .brands-item img {
-  width: 50%;
-  height: auto;
+  display: block;
+  width: min(100%, 144px);
+  height: clamp(44px, 5vw, 64px);
+  object-fit: contain;
 }
 
-@media only screen and (max-width: 1100px) {
-  .brands-item img {
-    width: 70%;
+@keyframes brands-scroll {
+  to {
+    transform: translateX(-50%);
   }
 }
 
-@media only screen and (max-width: 769px) {
-  .brands-items {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .brands-item:nth-child(n + 13) {
-    grid-column: span 1;
+@media (hover: hover) {
+  .brands-slider:hover .brands-track {
+    animation-play-state: paused;
   }
 }
 
-@media only screen and (max-width: 542px) {
-  .brands-items {
-    margin: 10px;
+@media (prefers-reduced-motion: reduce) {
+  .brands-item[aria-hidden='true'] {
+    display: none;
+  }
+
+  .brands-slider {
+    mask-image: none;
+  }
+
+  .brands-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
+    width: 100%;
+    padding: 0;
+    animation: none;
+  }
+
+  .brands-item {
+    width: auto;
   }
 }

@@ -94,67 +94,99 @@ export const navs = [
   },
 ];
 
-export const logos = [
+export type NavigationItems  = typeof navs;
+
+export const brands: { id: number; name: string; imgUrl?: string }[] = [
   {
     id: 1,
+    name: 'Samsung',
     imgUrl: '/assets/img/brands/samsung-logo.png',
   },
   {
     id: 2,
+    name: 'Bosch',
     imgUrl: '/assets/img/brands/bosch-logo.png',
   },
   {
     id: 3,
+    name: 'LG',
     imgUrl: '/assets/img/brands/lg-logo-lg.png',
   },
   {
     id: 4,
+    name: 'Electrolux',
     imgUrl: '/assets/img/brands/Electrolux-Logo.png',
   },
   {
     id: 5,
+    name: 'Whirlpool',
     imgUrl: '/assets/img/brands/whirlpool-logo.png',
   },
   {
     id: 6,
+    name: 'Kenmore',
     imgUrl: '/assets/img/brands/Kenmore-logo.png',
   },
   {
     id: 7,
+    name: 'KitchenAid',
     imgUrl: '/assets/img/brands/kitchenaid-logo.jpg',
   },
   {
     id: 8,
+    name: 'Maytag',
     imgUrl: '/assets/img/brands/2016_Maytag-logo.jpeg',
   },
   {
     id: 9,
+    name: 'Dacor',
     imgUrl: '/assets/img/brands/dacor.png',
   },
   {
     id: 10,
+    name: 'Amana',
     imgUrl: '/assets/img/brands/Amana-Logo.png',
   },
   {
     id: 11,
+    name: 'Sub-Zero',
     imgUrl: '/assets/img/brands/logo-subzero.png',
   },
   {
     id: 12,
+    name: 'Thermador',
     imgUrl: '/assets/img/brands/thermador-logo.webp',
   },
   {
     id: 13,
+    name: 'Frigidaire',
     imgUrl: '/assets/img/brands/Frigidaire-Logo.png',
   },
   {
     id: 14,
+    name: 'JennAir',
     imgUrl: '/assets/img/brands/source-jenn-air.jpg',
   },
   {
     id: 15,
+    name: 'Viking',
     imgUrl: '/assets/img/brands/viking.png',
   },
+  { id: 16, name: 'GE', imgUrl: '/assets/img/brands/GEA_Logo_Horiz_MediumBlue_SteelBlue.png' },
+  { id: 17, name: 'Miele', imgUrl: '/assets/img/brands/Miele_Logo_M_Red_sRGB.png' },
+  { id: 18, name: 'Wolf', imgUrl: '/assets/img/brands/Wolf_(logo).svg' },
+  { id: 19, name: 'Fisher & Paykel', imgUrl: '/assets/img/brands/fisher-logo.png' },
+  { id: 20, name: 'Speed Queen', imgUrl: '/assets/img/brands/speed-queen.png' },
+  { id: 21, name: 'Hotpoint', imgUrl: '/assets/img/brands/hotpoint.png' },
+  { id: 22, name: 'Haier', imgUrl: '/assets/img/brands/Haier_idT1ZV6_Vw_1.svg' },
+  { id: 23, name: 'Café', imgUrl: '/assets/img/brands/cafe-logo.png' },
+  { id: 24, name: 'Blomberg', imgUrl: '/assets/img/brands/blomberg-logo.svg' },
+  { id: 25, name: 'Beko', imgUrl: '/assets/img/brands/bekoLogoBlueDesktop.svg' },
+  { id: 26, name: 'Asko', imgUrl: '/assets/img/brands/asko.png' },
+  { id: 27, name: 'Monogram', imgUrl: '/assets/img/brands/Monogram_id5xHUffxB_1.png' },
+  { id: 28, name: 'Hisense', imgUrl: '/assets/img/brands/hisense.svg' },
+  { id: 29, name: 'Danby', imgUrl: '/assets/img/brands/Danby%C2%AE_Logo_ProcBlue.jpeg' },
+  { id: 30, name: 'Magic Chef', imgUrl: '/assets/img/brands/magic_chef.png' },
 ];
 
 export const blogsShort = [

@@ -7,8 +7,9 @@ import Link from 'next/link';
 import NavMobile from '../NavMobile/NavMobile';
 import Image from 'next/image';
 import BookOnline from '../BookOnline/BookOnline';
+import type {NavigationItems} from "@/data/data";
 
-const Header = () => {
+const Header = ({navs}: {navs:NavigationItems}) => {
   const [openMenu, setOpenMenu] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -51,7 +52,7 @@ const Header = () => {
               priority
             />
           </Link>
-          <Nav />
+          <Nav navs={navs}/>
           <div className="header-actions">
             <a className="header-phone" href="tel:+19789328806">
               <i className="bi bi-telephone-fill" aria-hidden="true" />
@@ -66,6 +67,7 @@ const Header = () => {
             </a>
           </div>
           <NavMobile
+              navs={navs}
             onClose={() => {
               console.log('clik close');
               setOpenMenu(false);

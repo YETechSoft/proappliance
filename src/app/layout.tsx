@@ -7,7 +7,9 @@ import { Barlow, Roboto } from 'next/font/google';
 import Header from '@/component/Header/Header';
 import './globals.css';
 import Footer from '@/component/Footer/Footer';
-import SiteChrome from '@/component/SiteChrome';
+import {navs, services} from "@/data/data";
+import {toApplianceKey} from "@/lib/booking";
+import {getBookingOptions} from "@/lib/booking-options";
 
 const barlow = Barlow({
   subsets: ['latin'],
@@ -24,11 +26,24 @@ export const metadata: Metadata = {
     'Best Appliance Repair Services in Boston MA | Pro Appliance Express',
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default async function RootLayout({children,}: Readonly<{ children: React.ReactNode; }>) {
+  const {applianceTypes} = await getBookingOptions();
+  const detailsBySlug = new Map(services.map(service => [service.slug, service]));
+  const serviceChildren = applianceTypes.map(({ name }, index) => {
+    const slug = toApplianceKey(name);
+    const detail = detailsBySlug.get(slug);
+    return {
+      id: index + 1,
+      slug,
+      name: detail?.name ?? `${name} Repair`,
+      link: detail ? `/services/${detail.slug}` : `/book-online?appliance=${encodeURIComponent(slug)}`,
+      active: false
+    }
+  })
+
+  const navigation = navs.map(nav =>
+      nav.link === '/services' ? {...nav, children: serviceChildren} : nav);
+
   return (
     <html lang="en">
       <head>
@@ -53,7 +68,6 @@ export default function RootLayout({
         <meta property="og:image" content="/og-image.jpg" />
         <meta property="og:url" content="https://proapplianceexpress.com" />
         <meta property="og:type" content="website" />
-        {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
@@ -100,9 +114,9 @@ export default function RootLayout({
         ></script>
       </head>
       <body className={`${barlow.className} ${roboto.className}`}>
-        <SiteChrome header={<Header />} footer={<Footer />}>
-          {children}
-        </SiteChrome>
+        <Header navs={navigation} />
+        {children}
+        <Footer />
       </body>
     </html>
   );

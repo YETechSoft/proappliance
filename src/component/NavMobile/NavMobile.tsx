@@ -3,13 +3,15 @@ import './navmobile.css';
 import Link from 'next/link';
 import { navs } from '@/data/data';
 import Facebook from '../Svg/Facebook';
+import type {NavigationItems} from "@/data/data";
 
 type Props = {
+  navs: NavigationItems;
   onClose: () => void;
   open: boolean;
 };
 
-const NavMobile: React.FC<Props> = ({ onClose, open }) => {
+const NavMobile: React.FC<Props> = ({ navs, onClose, open }) => {
   const [dropmenu, setDropmenu] = useState(false);
 
   const handleDropMenu = (e: React.MouseEvent<HTMLElement>) => {

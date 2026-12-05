@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { navs } from '@/data/data';
 import './nav.css';
 import { usePathname } from 'next/navigation';
+import type {NavigationItems} from "@/data/data";
 
-function Nav() {
+function Nav({navs}: {navs: NavigationItems}) {
   const pathName = usePathname();
 
   return (
@@ -26,13 +27,12 @@ function Nav() {
                 <ul className="dropdown-content">
                   {nav.children.map((child) => (
                     <li key={child.id}>
-                      <Link
-                        href={`/services/${child.slug}`}
-                        onClick={() => (window.location.href = child.link)}
-                        className={`${pathName == child.link ? 'active' : ''}`}
-                      >
-                        {child.name}
-                      </Link>
+                        <Link
+                            href={child.link}
+                            className={pathName === child.link ? 'active' : ''}
+                        >
+                            {child.name}
+                        </Link>
                     </li>
                   ))}
                 </ul>
