@@ -29,7 +29,7 @@
   padding: 0;
   padding-inline-end: var(--brand-gap);
   list-style: none;
-  animation: brands-scroll 54s linear infinite;
+  animation: brands-scroll 68s linear infinite;
 }
 
 .brands-track:nth-child(2) {
@@ -37,16 +37,19 @@
 }
 
 .brands-item {
-  display: flex;
+  display: grid;
   flex: none;
-  align-items: center;
-  justify-content: center;
+  place-items: center;
   width: clamp(136px, 16vw, 208px);
   min-height: clamp(86px, 9vw, 114px);
   padding: 16px;
   border: 1px solid #dce5f0;
   border-radius: 14px;
   background: var(--appliance-white);
+}
+
+.brands-item > * {
+  grid-area: 1 / 1;
 }
 
 .brands-item-name {
@@ -63,6 +66,10 @@
   width: min(100%, 144px);
   height: clamp(44px, 5vw, 64px);
   object-fit: contain;
+}
+
+.brands-image-pending {
+  opacity: 0;
 }
 
 @keyframes brands-scroll {

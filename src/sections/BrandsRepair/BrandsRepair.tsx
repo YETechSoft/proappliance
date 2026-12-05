@@ -1,7 +1,7 @@
 import './brandsrepair.css';
 import { brands } from '@/data/data';
-import Image from 'next/image';
 import SectionTitle from '@/component/SectionTitle/SectionTitle';
+import BrandLogo from './BrandLogo';
 
 const midpoint = Math.ceil(brands.length / 2);
 const brandRows = [brands.slice(0, midpoint), brands.slice(midpoint)];
@@ -26,12 +26,7 @@ export default function BrandsRepair() {
                     aria-hidden={duplicate || undefined}
                   >
                     {brand.imgUrl ? (
-                      <Image
-                        src={brand.imgUrl}
-                        alt={duplicate ? '' : brand.name}
-                        width={144}
-                        height={64}
-                      />
+                      <BrandLogo src={brand.imgUrl} name={brand.name} decorative={duplicate} />
                     ) : (
                       <span className="brands-item-name">{brand.name}</span>
                     )}

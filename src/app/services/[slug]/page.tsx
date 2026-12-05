@@ -27,6 +27,12 @@ export default function ServicesPage() {
     }
   }, [params?.slug]);
 
+  useEffect(() => {
+    if (window.matchMedia('(max-width: 998px)').matches) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [params?.slug]);
+
   if (!service) return <LoadScreen />;
 
   const url = `https://proapplianceexpress.com/service/${service.slug}`;
