@@ -3,10 +3,9 @@
 import { useState } from 'react';
 import Image from 'next/image';
 
-export default function BrandLogo({ src, name, decorative }: {
+export default function BrandLogo({ src, name }: {
   src: string;
   name: string;
-  decorative: boolean;
 }) {
   const [loaded, setLoaded] = useState(false);
 
@@ -16,10 +15,10 @@ export default function BrandLogo({ src, name, decorative }: {
       <Image
         className={loaded ? undefined : 'brands-image-pending'}
         src={src}
-        alt={decorative ? '' : name}
+        alt={name}
         width={144}
         height={64}
-        loading="eager"
+        loading="lazy"
         onLoad={() => setLoaded(true)}
       />
     </>

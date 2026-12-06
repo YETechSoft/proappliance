@@ -1,8 +1,9 @@
-import React from 'react';
-import Hero from '@/sections/Hero/Hero';
+import Image from 'next/image';
+import Link from 'next/link';
+import BookOnline from '@/component/BookOnline/BookOnline';
 import OurServices from '@/sections/OurServices/OurServices';
-import './services.css';
 import { getBookingOptions } from '@/lib/booking-options';
+import './services.css';
 
 export const metadata = {
   title: 'Appliance Repair Services in Boston | Pro Appliance Express',
@@ -48,16 +49,40 @@ export const metadata = {
 export default async function Services() {
   const options = await getBookingOptions();
   return (
-    <main id="main" className="page-services">
-      <div className="services-content">
-        <Hero title="services" />
-      </div>
-      <div className="services-wrapper">
-        <div className="services-overlay"></div>
-        <div className="services-content">
-          <OurServices custom applianceTypes={options.applianceTypes} />
+    <main id="main" className="services-page">
+      <div className="services-page-hero">
+        <div className="container">
+          <nav className="services-page-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <i className="bi bi-chevron-right" aria-hidden="true" />
+            <span aria-current="page">Services</span>
+          </nav>
+
+          <div className="services-page-intro">
+            <h1>Appliance Repair Services</h1>
+            <Image
+              className="services-page-photo"
+              src="/assets/img/repair-dishwashers.jpg"
+              alt="A technician inspecting an open dishwasher"
+              width={2000}
+              height={1333}
+              sizes="(min-width: 1400px) 625px, (min-width: 992px) 46vw, (min-width: 768px) 720px, 100vw"
+              priority
+            />
+            <div className="services-page-summary">
+              <p>We repair refrigerators, ovens, washers, dryers, and other household appliances in Boston and the surrounding area.</p>
+              <div className="services-page-actions">
+                <BookOnline />
+                <a className="services-page-phone" href="tel:+19789328806">
+                  <i className="bi bi-telephone" aria-hidden="true" />
+                  +1 (978) 932-8806
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+      <OurServices directory applianceTypes={options.applianceTypes} />
     </main>
   );
 }

@@ -1,10 +1,18 @@
-import React from 'react';
+import Image from 'next/image';
 import './herohome.css';
 import BookOnline from '@/component/BookOnline/BookOnline';
 
 export default function HeroHome() {
   return (
     <div className="herohome">
+      <Image
+        className="herohome-image"
+        src="/assets/img/slider/main-slider-bg.jpg"
+        alt=""
+        width={1920}
+        height={914}
+        sizes="(min-width: 992px) 1px, 100vw"
+      />
       <div className="container">
         <div className="row">
           <div className="col-xl-7 col-lg-8 col-md-9">
@@ -12,12 +20,12 @@ export default function HeroHome() {
               <h1 className="hero-title">
                 Swift Solutions for Appliance Repair
               </h1>
-              <h4 className="hero-text">
+              <p className="hero-text">
                 Trust Pro Appliance Express for All Your Repair Needs
-              </h4>
+              </p>
               <div className="hero-btnbox">
-                <a href="tel:+19789328806">
-                  <span>+1 (978) 932-88 06</span>
+                <a className="hero-phone" href="tel:+19789328806">
+                  <span>+1 (978) 932-8806</span>
                 </a>
                 <BookOnline />
               </div>

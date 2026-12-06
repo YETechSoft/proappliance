@@ -1,24 +1,98 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, type FormEventHandler } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import Swal from 'sweetalert2';
 import { createBookingFormSchema, toApplianceKey, type BookingFormData, type BookingOptions } from '@/lib/booking';
+
+const contactFields = [
+  ['name', 'Full name', 'text', 'name', 'Your name'],
+  ['phone', 'Phone number', 'tel', 'tel', '+1 (978) 555-0123'],
+  ['email', 'Email address', 'email', 'email', 'you@example.com'],
+] as const;
+
+const addressFields = [
+  ['address', 'Service address', 'text', 'street-address', '75 Wolcott St'],
+  ['unitOrApt', 'Unit or Apt (optional)', 'text', 'address-line2', 'Unit 2'],
+  ['city', 'City', 'text', 'address-level2', 'Malden'],
+  ['state', 'State', 'text', 'address-level1', 'MA'],
+  ['zip', 'Service ZIP code', 'text', 'postal-code', '02148'],
+] as const;
+
+const applianceDetailFields = [
+  ['brand', 'Appliance brand (optional)', 'text', 'off', 'e.g. Whirlpool, Samsung, LG'],
+  ['model', 'Appliance model (optional)', 'text', 'off', 'Model number'],
+] as const;
+
+const validationFields = [
+  ['service', 'Service type', 0],
+  ['appliance', 'Appliance', 0],
+  ...contactFields.map(([name, label]) => [name, label, 1] as const),
+  ...addressFields.map(([name, label]) => [name, label, 2] as const),
+  ...applianceDetailFields.map(([name, label]) => [name, label, 2] as const),
+  ['message', 'Problem description', 2],
+] as const;
+
+const stepTitles = ['Service and appliance', 'Contact details', 'Service address'];
+const lastStep = stepTitles.length - 1;
+const isMobileBooking = () => window.matchMedia('(max-width: 767px)').matches;
 
 export default function BookingForm({ initialAppliance, options }: { initialAppliance: string; options: BookingOptions }) {
   const [createdOrderNumber, setCreatedOrderNumber] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState('');
+  const [step, setStep] = useState(0);
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const stepHeadingRef = useRef<HTMLHeadingElement>(null);
   const idempotencyKey = useRef<string | null>(null);
   const selectedAppliance = options.applianceTypes.find(item => toApplianceKey(item.name) === toApplianceKey(initialAppliance))?.name ?? '';
   const schema = useMemo(() => createBookingFormSchema(options), [options]);
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<BookingFormData>({
+  const { register, handleSubmit, reset, trigger, getFieldState, formState: { errors, isSubmitting } } = useForm<BookingFormData>({
     resolver: zodResolver(schema),
+    shouldFocusError: false,
     defaultValues: {
       service: options.serviceTypes[0] ?? '',
       appliance: selectedAppliance,
       name: '', phone: '', email: '', brand: '', model: '', address: '', unitOrApt: '', city: '', state: '', zip: '', message: '',
     },
   });
+
+  const goToStep = (nextStep: number) => {
+    setStep(nextStep);
+    stepHeadingRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    stepHeadingRef.current?.focus({ preventScroll: true });
+  };
+
+  const showValidationError = ([name, label, fieldStep]: typeof validationFields[number], message?: string) => {
+    setSubmitError('');
+    if (isMobileBooking()) {
+      setStep(fieldStep);
+      if (name === 'message' || applianceDetailFields.some(([fieldName]) => fieldName === name)) setDetailsOpen(true);
+    }
+    void Swal.fire({
+      icon: 'error',
+      titleText: label,
+      text: name === 'zip'
+        ? 'Enter a 5-digit ZIP code, e.g. 02148.'
+        : message,
+      confirmButtonText: 'Fix field',
+      confirmButtonColor: '#00587c',
+      width: '26rem',
+      customClass: { popup: 'booking-validation-popup', confirmButton: 'booking-validation-confirm' },
+      heightAuto: false,
+      returnFocus: false,
+      allowOutsideClick: false,
+      didClose: () => {
+        const field = formRef.current?.querySelector<HTMLElement>(`[name="${name}"]`);
+        if (!field) return;
+
+        const visibleField = field.closest('.booking-field, .booking-option') ?? field;
+        visibleField.scrollIntoView({ block: 'center', behavior: 'instant' });
+        field.focus({ preventScroll: true });
+      },
+    });
+  };
 
   const submit = async (values: BookingFormData) => {
     setSubmitError('');
@@ -36,6 +110,8 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
       if (!response.ok || !data.orderNumber) throw new Error(data.message || 'Submission failed');
       setCreatedOrderNumber(data.orderNumber);
       idempotencyKey.current = null;
+      setStep(0);
+      setDetailsOpen(false);
       reset();
     } catch (error) {
       setSubmitError(error instanceof Error && error.message !== 'Submission failed'
@@ -45,6 +121,37 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
       window.clearTimeout(timeout);
     }
   };
+
+  const submitForm = handleSubmit(submit, (validationErrors) => {
+    const firstInvalid = validationFields.find(([name]) => validationErrors[name]);
+    if (firstInvalid) showValidationError(firstInvalid, validationErrors[firstInvalid[0]]?.message);
+  });
+
+  const handleFormSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
+    if (!isMobileBooking() || step === lastStep) {
+      await submitForm(event);
+      return;
+    }
+
+    event.preventDefault();
+    const stepFields = validationFields.filter(([, , fieldStep]) => fieldStep === step);
+    if (await trigger(stepFields.map(([name]) => name))) {
+      goToStep(step + 1);
+      return;
+    }
+
+    const firstInvalid = stepFields.find(([name]) => getFieldState(name).invalid);
+    if (firstInvalid) showValidationError(firstInvalid, getFieldState(firstInvalid[0]).error?.message);
+  };
+
+  const renderFields = (fields: readonly (typeof contactFields[number] | typeof addressFields[number] | typeof applianceDetailFields[number])[]) =>
+    fields.map(([name, label, type, autoComplete, placeholder]) => <div className="booking-field" key={name}>
+      <label htmlFor={`booking-${name}`}>{label}</label>
+      <input id={`booking-${name}`} type={type} autoComplete={autoComplete} placeholder={placeholder}
+        inputMode={name === 'zip' ? 'numeric' : undefined} maxLength={name === 'zip' ? 20 : name === 'brand' ? 80 : name === 'phone' ? 30 : name === 'name' || name === 'unitOrApt' ? 120 : name === 'address' ? 500 : name === 'email' ? 254 : 100}
+        aria-required={!['brand', 'model', 'unitOrApt'].includes(name)} aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `${name}-error` : undefined} {...register(name)} />
+      {errors[name] && <p id={`${name}-error`} className="booking-error" role="alert">{errors[name]?.message}</p>}
+    </div>);
 
   if (createdOrderNumber) return (
     <section className="booking-success" role="status" aria-live="polite">
@@ -56,62 +163,71 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
   );
 
   return (
-    <form className="booking-form" onSubmit={handleSubmit(submit)} noValidate>
+    <form ref={formRef} className="booking-form" onSubmit={handleFormSubmit} noValidate>
+      <div className="booking-progress booking-mobile-only">
+        <p>Step {step + 1} of {stepTitles.length}</p>
+        <h2 ref={stepHeadingRef} tabIndex={-1} aria-live="polite">{stepTitles[step]}</h2>
+      </div>
       <fieldset disabled={isSubmitting} className="booking-fields">
-        <fieldset className="booking-section">
+        <fieldset className="booking-section" data-step-active={step === 0}>
           <legend><span>01</span> Select service</legend>
-          <div className="booking-options booking-service-options">
+          <div className="booking-options booking-service-options" data-invalid={!!errors.service}>
             {options.serviceTypes.map(service => <label className="booking-option" key={service}>
-              <input type="radio" value={service} {...register('service')} />
+              <input type="radio" value={service} aria-describedby={errors.service ? 'service-error' : undefined} {...register('service')} />
               <span><i className="bi bi-check-circle-fill" aria-hidden="true" />{service}</span>
             </label>)}
           </div>
+          {errors.service && <p id="service-error" className="booking-error" role="alert">{errors.service.message}</p>}
         </fieldset>
 
-        <fieldset className="booking-section">
+        <fieldset className="booking-section" data-step-active={step === 0}>
           <legend><span>02</span> Choose your appliance</legend>
-          <div className="booking-options" aria-describedby={errors.appliance ? 'appliance-error' : undefined}>
+          <div className="booking-options" data-invalid={!!errors.appliance}>
             {options.applianceTypes.map(appliance => <label className="booking-option" key={appliance.name}>
-              <input type="radio" value={appliance.name} aria-invalid={!!errors.appliance} {...register('appliance')} />
+              <input type="radio" value={appliance.name} aria-describedby={errors.appliance ? 'appliance-error' : undefined} {...register('appliance')} />
               <span><i className="bi bi-check-circle-fill" aria-hidden="true" />{appliance.name}</span>
             </label>)}
           </div>
           {errors.appliance && <p id="appliance-error" className="booking-error" role="alert">{errors.appliance.message}</p>}
         </fieldset>
 
-        <fieldset className="booking-section">
-          <legend><span>03</span> Enter your information</legend>
+        <fieldset className="booking-section" data-step-active={step > 0}>
+          <legend className="booking-desktop-only"><span>03</span> Enter your information</legend>
           <div className="booking-input-grid">
-            {([
-              ['name', 'Full name', 'text', 'name', 'Your name'],
-              ['phone', 'Phone number', 'tel', 'tel', '+1 (978) 555-0123'],
-              ['email', 'Email address', 'email', 'email', 'you@example.com'],
-              ['address', 'Service address', 'text', 'street-address', '75 Wolcott St'],
-              ['unitOrApt', 'Unit or Apt (optional)', 'text', 'address-line2', 'Unit 2'],
-              ['city', 'City', 'text', 'address-level2', 'Malden'],
-              ['state', 'State', 'text', 'address-level1', 'MA'],
-              ['zip', 'Service ZIP code', 'text', 'postal-code', '02148'],
-              ['brand', 'Appliance brand (optional)', 'text', 'off', 'e.g. Whirlpool, Samsung, LG'],
-              ['model', 'Appliance model (optional)', 'text', 'off', 'Model number'],
-            ] as const).map(([name, label, type, autoComplete, placeholder]) => <div className="booking-field" key={name}>
-              <label htmlFor={`booking-${name}`}>{label}</label>
-              <input id={`booking-${name}`} type={type} autoComplete={autoComplete} placeholder={placeholder}
-                inputMode={name === 'zip' ? 'numeric' : undefined} maxLength={name === 'zip' ? 20 : name === 'brand' ? 80 : name === 'phone' ? 30 : name === 'name' || name === 'unitOrApt' ? 120 : name === 'address' ? 500 : name === 'email' ? 254 : 100}
-                aria-required={!['brand', 'model', 'unitOrApt'].includes(name)} aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `${name}-error` : undefined} {...register(name)} />
-              {errors[name] && <p id={`${name}-error`} className="booking-error" role="alert">{errors[name]?.message}</p>}
-            </div>)}
-            <div className="booking-field booking-message">
-              <label htmlFor="booking-message">Tell us about the problem (optional)</label>
-              <textarea id="booking-message" rows={3} maxLength={3000} placeholder="What is happening with your appliance?" {...register('message')} />
+            <div className="booking-field-group" data-step-active={step === 1}>
+              {renderFields(contactFields)}
+            </div>
+            <div className="booking-field-group" data-step-active={step === lastStep}>
+              {renderFields(addressFields)}
+              <button type="button" className="booking-details-toggle booking-mobile-only" aria-expanded={detailsOpen}
+                aria-controls="booking-appliance-details" onClick={() => setDetailsOpen(!detailsOpen)}>
+                {detailsOpen ? 'Hide extra details' : 'Add more details (optional)'}
+              </button>
+              <div id="booking-appliance-details" className="booking-field-group" data-step-active={detailsOpen}>
+                {renderFields(applianceDetailFields)}
+                <div className="booking-field booking-message">
+                  <label htmlFor="booking-message">Tell us about the problem (optional)</label>
+                  <textarea id="booking-message" rows={3} maxLength={3000} placeholder="What is happening with your appliance?"
+                    aria-invalid={!!errors.message} aria-describedby={errors.message ? 'message-error' : undefined} {...register('message')} />
+                  {errors.message && <p id="message-error" className="booking-error" role="alert">{errors.message.message}</p>}
+                </div>
+              </div>
             </div>
           </div>
         </fieldset>
-        <p className="booking-note">By submitting, you agree to be contacted about this service request. We’ll confirm availability with you before scheduling a visit.</p>
-        {submitError && <p className="booking-error booking-submit-error" role="alert">{submitError}</p>}
-        <button className="booking-submit" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
-          {isSubmitting ? 'Sending request…' : 'Send service request'}
-          <i className="bi bi-arrow-right" aria-hidden="true" />
-        </button>
+        <div data-step-active={step === lastStep}>
+          <p className="booking-note">By submitting, you agree to be contacted about this service request. We’ll confirm availability with you before scheduling a visit.</p>
+          {submitError && <p className="booking-error booking-submit-error" role="alert">{submitError}</p>}
+        </div>
+        <div className="booking-actions">
+          {step > 0 && <button className="booking-previous booking-mobile-only" type="button" onClick={() => goToStep(step - 1)}>Back</button>}
+          <button className="booking-submit" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
+            {step === lastStep || isSubmitting
+              ? (isSubmitting ? 'Sending request…' : 'Send service request')
+              : <><span className="booking-desktop-only">Send service request</span><span className="booking-mobile-only">Continue</span></>}
+            <i className="bi bi-arrow-right" aria-hidden="true" />
+          </button>
+        </div>
       </fieldset>
     </form>
   );

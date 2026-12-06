@@ -5,11 +5,14 @@
   background-size: cover;
   background-position: center;
   height: 130vh;
-  width: 100%;
-  /* padding: 242px 0 235px; */
   align-items: center;
   display: flex;
 }
+
+.herohome-image {
+  display: none;
+}
+
 .herohome .container {
   max-width: 1200px;
 }
@@ -89,13 +92,96 @@
   }
 }
 
-@media (max-width: 600px) {
-  .herohome .hero-title {
-    font-size: 36px;
-    line-height: 50px;
-    margin: 30px 0 30px;
+@media (max-width: 991px) {
+  .herohome {
+    --home-header-height: 100px;
+    position: relative;
+    isolation: isolate;
+    display: block;
+    height: auto;
+    min-height: calc(var(--home-header-height) + 330px);
+    padding: calc(var(--home-header-height) + 44px) 0 46px;
+    background: #eef5fa;
   }
+
+  .herohome::before {
+    position: absolute;
+    z-index: -1;
+    inset: var(--home-header-height) 0 0;
+    background: linear-gradient(90deg, #f4f9fc 0%, rgba(244, 249, 252, 0.94) 29%, rgba(244, 249, 252, 0.76) 52%, rgba(244, 249, 252, 0.18) 74%, transparent 92%);
+    pointer-events: none;
+    content: '';
+  }
+
+  .herohome .hero-title {
+    max-width: 12ch;
+    margin: 0 0 12px;
+    color: var(--appliance-black);
+    font-size: clamp(1.9rem, 7.5vw, 2.8rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
   .herohome .hero-text {
-    line-height: 50px;
+    max-width: 27ch;
+    margin-bottom: 18px;
+    color: #435269;
+    font-size: clamp(1rem, 3.7vw, 1.18rem);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .herohome .hero-btnbox {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .herohome .hero-btnbox a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 10px 15px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--appliance-black);
+    font-size: 0.9rem;
+    letter-spacing: 0;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .herohome .hero-btnbox .hero-phone {
+    border-color: #a5bed2;
+    background: var(--appliance-white);
+    color: var(--appliance-black);
+  }
+
+  .herohome .hero-btnbox a:hover {
+    background: #173568;
+    color: var(--appliance-white);
+  }
+
+  .herohome .hero-btnbox a::before {
+    content: none;
+  }
+
+  .herohome .herohome-image {
+    position: absolute;
+    z-index: -2;
+    inset: var(--home-header-height) 0 0;
+    display: block;
+    width: 100%;
+    height: calc(100% - var(--home-header-height));
+    object-fit: cover;
+    object-position: 54% center;
+  }
+}
+
+@media (max-width: 767px) {
+  .herohome {
+    --home-header-height: 76px;
   }
 }

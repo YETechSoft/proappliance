@@ -1,6 +1,8 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import BookOnline from '@/component/BookOnline/BookOnline';
 import BrandsRepair from '@/sections/BrandsRepair/BrandsRepair';
-import Hero from '@/sections/Hero/Hero';
-import React from 'react';
+import './brands.css';
 
 export const metadata = {
   title: 'Brands We Repair | Pro Appliance Express - Boston, MA',
@@ -45,8 +47,43 @@ export const metadata = {
 
 export default function Brands() {
   return (
-    <main id="main">
-      <Hero title="brands" />
+    <main id="main" className="brands-page">
+      <div className="brands-page-hero">
+        <div className="container">
+          <nav className="brands-page-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <i className="bi bi-chevron-right" aria-hidden="true" />
+            <span aria-current="page">Brands</span>
+          </nav>
+
+          <div className="brands-page-intro">
+            <h1>Appliance Brands We Repair</h1>
+            <Image
+              className="brands-page-photo"
+              src="/assets/img/repair-dishwashers.jpg"
+              alt="A technician inspecting an open dishwasher"
+              width={2000}
+              height={1333}
+              sizes="(min-width: 1400px) 625px, (min-width: 992px) 46vw, (min-width: 768px) 720px, 100vw"
+              priority
+            />
+            <div className="brands-page-summary">
+              <p>
+                Our technicians repair appliances from many of the brands
+                found in Boston-area homes, including Samsung, LG, Whirlpool,
+                GE, Bosch, and more.
+              </p>
+              <div className="brands-page-actions">
+                <BookOnline />
+                <Link className="brands-page-services-link" href="/services">
+                  Explore our services
+                  <i className="bi bi-arrow-right" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <BrandsRepair />
     </main>
   );

@@ -1,5 +1,5 @@
-import Hero from '@/sections/Hero/Hero';
-import React from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import './privacy.css';
 
 export const metadata = {
@@ -43,12 +43,61 @@ export const metadata = {
 
 export default function Privacy() {
   return (
-    <main id="main">
-      <Hero title="privacy policy" />
-      <section className="privacy container">
-        <div className="privacy-content">
-          <h2 className="privacy-title">Privacy and Policy</h2>
-          <p className="privacy-sub">Last updated: April 06, 2024</p>
+    <main id="main" className="privacy-page">
+      <div className="privacy-page-hero">
+        <div className="container">
+          <nav className="privacy-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <i className="bi bi-chevron-right" aria-hidden="true" />
+            <span aria-current="page">Privacy Policy</span>
+          </nav>
+
+          <div className="privacy-intro">
+            <h1>Privacy Policy</h1>
+            <Image
+              className="privacy-hero-image"
+              src="/assets/img/about-one-img-2.jpg"
+              alt="An appliance technician inspecting a dishwasher"
+              width={600}
+              height={750}
+              sizes="(min-width: 1400px) 620px, (min-width: 992px) 45vw, (min-width: 768px) 720px, 100vw"
+              priority
+            />
+            <div className="privacy-summary">
+              <p>
+                Learn how Pro Appliance Express collects, uses, and protects
+                your information when you use our website and services.
+              </p>
+              <div className="privacy-actions">
+                <a className="privacy-contact-link" href="mailto:proapplianceexpress@gmail.com">
+                  Contact us
+                  <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                </a>
+                <Link className="privacy-read-link" href="#privacy-policy-content">
+                  Read the policy
+                  <i className="bi bi-arrow-down" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="privacy-layout container" id="privacy-policy-content">
+        <nav className="privacy-navigation" aria-label="Privacy policy sections">
+          <h2>On this page</h2>
+          <ul>
+            <li><a href="#privacy-interpretation">Interpretation &amp; definitions</a></li>
+            <li><a href="#privacy-data">Personal data</a></li>
+            <li><a href="#privacy-children">Children’s privacy</a></li>
+            <li><a href="#privacy-links">External websites</a></li>
+            <li><a href="#privacy-changes">Policy changes</a></li>
+            <li><a href="#privacy-contact">Contact us</a></li>
+          </ul>
+        </nav>
+
+        <article className="privacy-content">
+          <header className="privacy-document-intro">
           <p>
             This Privacy Policy describes Our policies and procedures on the
             collection, use and disclosure of Your information when You use the
@@ -61,6 +110,9 @@ export default function Privacy() {
             using the Service, You agree to the collection and use of
             information in accordance with this Privacy Policy.
           </p>
+          </header>
+
+          <section className="privacy-card" id="privacy-interpretation">
           <h2>Interpretation and Definitions</h2>
           <h3>Interpretation</h3>
           <p>
@@ -122,13 +174,16 @@ export default function Privacy() {
           </p>
           <p>
             Website refers to Pro Appliance Express, accessible from
-            <a href="#">https://proappliance.com/</a>
+            <a href="https://proapplianceexpress.com/">https://proapplianceexpress.com/</a>
           </p>
           <p>
             <b>You</b> means the individual accessing or using the Service, or
             the company, or other legal entity on behalf of which such
             individual is accessing or using the Service, as applicable.
           </p>
+          </section>
+
+          <section className="privacy-card" id="privacy-data">
           <h2>Collecting and Using Your Personal Data</h2>
           <h3>Types of Data Collected</h3>
           <h4>Personal Data</h4>
@@ -138,13 +193,12 @@ export default function Privacy() {
             identify You. Personally identifiable information may include, but
             is not limited to:
           </p>
-          <p>Email address</p>
-          <p>First name and last name</p>
-          <p>Phone number</p>
-          <p>
-            Address, State, Province,
-            <br /> ZIP/Postal code, City
-          </p>
+          <ul className="privacy-list">
+            <li>Email address</li>
+            <li>First name and last name</li>
+            <li>Phone number</li>
+            <li>Address, State, Province, ZIP/Postal code, City</li>
+          </ul>
           <p>Usage Data</p>
           <h4>Usage Data</h4>
           <p>Usage Data is collected automatically when using the Service.</p>
@@ -415,6 +469,9 @@ export default function Privacy() {
             commercially acceptable means to protect Your Personal Data, We
             cannot guarantee its absolute security.
           </p>
+          </section>
+
+          <section className="privacy-card" id="privacy-children">
           <h2>Children’s Privacy</h2>
           <p>
             Our Service does not address anyone under the age of 13. We do not
@@ -431,6 +488,9 @@ export default function Privacy() {
             require Your parent’s consent before We collect and use that
             information.
           </p>
+          </section>
+
+          <section className="privacy-card" id="privacy-links">
           <h2>Links to Other Websites</h2>
           <p>
             Our Service may contain links to other websites that are not
@@ -443,6 +503,9 @@ export default function Privacy() {
             content, privacy policies or practices of any third party sites or
             services.
           </p>
+          </section>
+
+          <section className="privacy-card" id="privacy-changes">
           <h2>Changes to this Privacy Policy</h2>
           <p>
             We may update Our Privacy Policy from time to time. We will notify
@@ -458,6 +521,9 @@ export default function Privacy() {
             changes. Changes to this Privacy Policy are effective when they are
             posted on this page.
           </p>
+          </section>
+
+          <section className="privacy-card privacy-contact-card" id="privacy-contact">
           <h2>Contact Us</h2>
           <p>
             If you have any questions about this Privacy Policy, You can contact
@@ -465,13 +531,14 @@ export default function Privacy() {
           </p>
           <i className="bi bi-dot"></i>
           <p>
-            By email: <br />
+            By email:{' '}
             <a href="mailto:proapplianceexpress@gmail.com">
               proapplianceexpress@gmail.com
             </a>
           </p>
-        </div>
-      </section>
+          </section>
+        </article>
+      </div>
     </main>
   );
 }

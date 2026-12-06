@@ -1,0 +1,106 @@
+.home-brands {
+  padding-block: clamp(56px, 8vw, 112px);
+  background: linear-gradient(180deg, #f5f8fc, #eaf0f8);
+}
+
+.home-brands-title {
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+
+.home-brands-slider {
+  --home-brand-gap: clamp(10px, 1.4vw, 18px);
+  display: grid;
+  gap: var(--home-brand-gap);
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 clamp(16px, 4vw, 58px),
+    #000 calc(100% - clamp(16px, 4vw, 58px)),
+    transparent
+  );
+}
+
+.home-brands-track {
+  display: flex;
+  width: max-content;
+  gap: var(--home-brand-gap);
+  margin: 0;
+  padding: 0 var(--home-brand-gap) 0 0;
+  list-style: none;
+  animation: home-brands-scroll 68s linear infinite;
+}
+
+.home-brands-track:nth-child(2) {
+  animation-direction: reverse;
+}
+
+.home-brands-item {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(136px, 16vw, 208px);
+  min-height: clamp(86px, 9vw, 114px);
+  padding: 16px;
+  border: 1px solid #dce5f0;
+  border-radius: 14px;
+  background: var(--appliance-white);
+}
+
+.home-brands-item > * {
+  grid-area: 1 / 1;
+}
+
+.home-brands-item .brands-item-name {
+  color: var(--appliance-black);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.home-brands-item img {
+  display: block;
+  width: min(100%, 144px);
+  height: clamp(44px, 5vw, 64px);
+  object-fit: contain;
+}
+
+.home-brands-item .brands-image-pending {
+  opacity: 0;
+}
+
+@keyframes home-brands-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (hover: hover) {
+  .home-brands-slider:hover .home-brands-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-brands-item[aria-hidden='true'] {
+    display: none;
+  }
+
+  .home-brands-slider {
+    mask-image: none;
+  }
+
+  .home-brands-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
+    width: 100%;
+    padding: 0;
+    animation: none;
+  }
+
+  .home-brands-item {
+    width: auto;
+  }
+}

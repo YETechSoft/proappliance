@@ -124,4 +124,9 @@
 }
 
 @media only screen and (max-width: 542px) {
+  .request-title {
+    width: auto;
+    font-size: clamp(2rem, 8vw, 2.65rem);
+    line-height: 1.12;
+  }
 }

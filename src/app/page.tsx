@@ -2,7 +2,7 @@ import HeroHome from '@/sections/HeroHome/HeroHome';
 import OurServices from '@/sections/OurServices/OurServices';
 import './page.css';
 import AboutUs from '@/sections/AboutUs/AboutUs';
-import BrandsRepair from '@/sections/BrandsRepair/BrandsRepair';
+import BrandsCarousel from '@/sections/BrandsRepair/BrandsCarousel';
 import ServiceRequest from '@/sections/ServiceRequest/ServiceRequest';
 import Pricing from '@/sections/Pricing/Pricing';
 import {getBookingOptions} from "@/lib/booking-options";
@@ -12,9 +12,7 @@ export default async function Home() {
   return (
     <main id={'main'}>
       <HeroHome />
-      <div className="service-wrapper">
-        <OurServices applianceTypes={applianceTypes} />
-      </div>
+      <OurServices applianceTypes={applianceTypes} />
       <AboutUs />
       <div className="pricing-wrapper">
         <Pricing />
@@ -22,7 +20,7 @@ export default async function Home() {
       <div className="request-wrapper" id="home-service-request">
         <ServiceRequest />
       </div>
-      <BrandsRepair />
+      <BrandsCarousel />
     </main>
   );
 }

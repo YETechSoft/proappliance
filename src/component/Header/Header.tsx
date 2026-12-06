@@ -1,21 +1,21 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import './header.css';
 import Nav from '@/component/Navbar/Nav';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import NavMobile from '../NavMobile/NavMobile';
 import Image from 'next/image';
 import BookOnline from '../BookOnline/BookOnline';
 import type {NavigationItems} from "@/data/data";
 
 const Header = ({navs}: {navs:NavigationItems}) => {
+  const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const toggleMenu = () => {
-    setOpenMenu(!openMenu);
-  };
+  const toggleMenu = () => setOpenMenu((isOpen) => !isOpen);
 
   const handleScroll = () => {
     if (window.scrollY > 50) {
@@ -41,18 +41,17 @@ const Header = ({navs}: {navs:NavigationItems}) => {
           isScrolled ? 'scrolled' : ''
         }`}
       >
-        <div className="container-fluid  d-flex align-items-center justify-content-between">
+        <div className="container-fluid d-flex align-items-center justify-content-between">
           <Link href="/" className="logo d-flex align-items-center">
             <Image
-              src={'/pro-logo.png'}
-              alt="logo"
-              layout="intrinsic"
+              src="/pro-logo.png"
+              alt="Pro Appliance Express"
               width={365}
               height={240}
               priority
             />
           </Link>
-          <Nav navs={navs}/>
+          <Nav navs={navs} />
           <div className="header-actions">
             <a className="header-phone" href="tel:+19789328806">
               <i className="bi bi-telephone-fill" aria-hidden="true" />
@@ -61,28 +60,35 @@ const Header = ({navs}: {navs:NavigationItems}) => {
             <BookOnline />
           </div>
           <div className="mobile-menu">
-            <a className="mobile-menu-button" href="#" onClick={toggleMenu}>
-              <span className="icon-dots-menu-1"></span>
-              <span className="icon-dots-menu-2"></span>
-            </a>
+            <button
+              className="mobile-menu-button"
+              type="button"
+              aria-label={openMenu ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={openMenu}
+              onClick={toggleMenu}
+            >
+              <span className="icon-dots-menu-1" />
+              <span className="icon-dots-menu-2" />
+            </button>
           </div>
           <NavMobile
-              navs={navs}
+            navs={navs}
             onClose={() => {
-              console.log('clik close');
               setOpenMenu(false);
             }}
             open={openMenu}
           />
         </div>
       </header>
-      <nav className="mobile-booking-bar" aria-label="Book a repair or call us">
-        <BookOnline />
-        <a className="mobile-booking-call" href="tel:+19789328806">
-          <i className="bi bi-telephone-fill" aria-hidden="true" />
-          <span>Call Now</span>
-        </a>
-      </nav>
+      {pathname !== '/book-online' && (
+        <nav className="mobile-booking-bar" aria-label="Book a repair or call us">
+          <BookOnline />
+          <a className="mobile-booking-call" href="tel:+19789328806">
+            <i className="bi bi-telephone-fill" aria-hidden="true" />
+            <span>Call Now</span>
+          </a>
+        </nav>
+      )}
     </>
   );
 };

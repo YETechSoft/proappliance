@@ -1,130 +1,142 @@
-'use client';
-import React, { useEffect, useState } from 'react';
+import type { Metadata } from 'next';
 import Image from 'next/image';
-import Head from 'next/head';
-import { notFound, useParams } from 'next/navigation';
-import MainButton from '@/component/MainButton/MainButton';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import BookOnline from '@/component/BookOnline/BookOnline';
-import SectionTitle from '@/component/SectionTitle/SectionTitle';
-import Hero from '@/sections/Hero/Hero';
-import LoadScreen from '@/component/LoadScreen/LoadScreen';
+import ApplianceService from '@/component/Svg/ApplianceService';
 import { services } from '@/data/data';
+import ServiceScroll from './ServiceScroll';
 import './servicedetail.css';
 
-export default function ServicesPage() {
-  const params = useParams();
+type ServicePageProps = { params: Promise<{ slug: string }> };
 
-  const [service, setService] = useState<any | null>(null);
+const servicePhone = '+1 (978) 932-8806';
+const servicePhoneLink = 'tel:+19789328806';
 
-  useEffect(() => {
-    if (params?.slug) {
-      const foundService = services.find((s) => s.slug === params.slug);
-      if (foundService) {
-        setService(foundService);
-      } else {
-        notFound();
-      }
-    }
-  }, [params?.slug]);
+export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const service = services.find((entry) => entry.slug === slug);
+  if (!service) return {};
 
-  useEffect(() => {
-    if (window.matchMedia('(max-width: 998px)').matches) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
-  }, [params?.slug]);
+  return {
+    title: `${service.title} | Pro Appliance Express`,
+    description: service.introduction.replaceAll('\n\n', ' '),
+    alternates: { canonical: `https://proapplianceexpress.com/services/${service.slug}` },
+  };
+}
 
-  if (!service) return <LoadScreen />;
-
-  const url = `https://proapplianceexpress.com/service/${service.slug}`;
-  const imageUrl = '/og-image.jpg';
+export default async function ServicesPage({ params }: ServicePageProps) {
+  const { slug } = await params;
+  const service = services.find((entry) => entry.slug === slug);
+  if (!service) notFound();
 
   return (
-    <section>
-      <Head>
-        <title>{`${service.title} | Pro Appliance Express`}</title>
-        <meta
-          name="description"
-          content={
-            service.description ||
-            'Explore our expert appliance repair services.'
-          }
-        />
-        <meta
-          property="og:title"
-          content={`${service.title} | Pro Appliance Express`}
-        />
-        <meta property="og:url" content={url} />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content={imageUrl} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:site_name" content="Pro Appliance Express" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={service.title} />
-        <meta name="twitter:image" content={imageUrl} />
-        <meta name="twitter:site" content="@ProApplianceExpress" />
-      </Head>
-      <Hero title={service.slug} />
-      <div className="service-details">
+    <main id="main" className="service-detail">
+      <ServiceScroll slug={slug} />
+
+      <div className="service-detail-hero">
         <div className="container">
-          <div className="row service-details_row">
-            <div className="col-xl-6 col-lg-6">
-              <Image
-                className="service-details_img"
-                src={service.imgUrl}
-                alt={'blog img'}
-                width={570}
-                height={435}
-                priority
-              />
-            </div>
-            <div className="col-xl-6 col-lg-6 service-details_col">
-              <SectionTitle tag={service.tag} title={service.title} />
-              <p className="service-details_text">{service.text_1}</p>
-              <div className="service-details-actions">
+          <nav className="service-detail-breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><Link href="/">Home</Link></li>
+              <li><Link href="/services">Services</Link></li>
+              <li aria-current="page">{service.name}</li>
+            </ol>
+          </nav>
+
+          <div className="service-detail-intro">
+            <h1>{service.name}</h1>
+            <Image
+              className="service-detail-image"
+              src={service.imgUrl}
+              alt={service.name}
+              width={service.imageSize?.width ?? 570}
+              height={service.imageSize?.height ?? 435}
+              sizes="(min-width: 1400px) 600px, (min-width: 992px) 45vw, 100vw"
+              priority
+            />
+            <div className="service-detail-summary">
+              {service.introduction.split('\n\n').map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <div className="service-detail-actions">
                 <BookOnline appliance={service.slug} />
-                <MainButton title="+1 (978) 932-8806" href="tel:+19789328806" />
+                <a className="service-detail-phone" href={servicePhoneLink}>
+                  <i className="bi bi-telephone" aria-hidden="true" />
+                  {servicePhone}
+                </a>
               </div>
             </div>
           </div>
-          {service?.isContent && (
-            <div className="row">
-              <div className="col-xl-12 service-details_content">
-                <h2>{service?.subhead_1}</h2>
-                <h5>{service?.subtitle_2}</h5>
-                <p>{service?.subtext_2}</p>
-                <h5>{service?.subtitle_3}</h5>
-                <p>{service?.subtext_3}</p>
-                <h5>{service?.subtitle_4}</h5>
-                <p>{service?.subtext_4}</p>
-                <h5>{service?.subtitle_5}</h5>
-                <p>{service?.subtext_5}</p>
-                <h2>{service?.subhead_2}</h2>
-                <ul>
-                  <li>{service?.subtext_6}</li>
-                  <li>{service?.subtext_7}</li>
-                  <li>{service?.subtext_8}</li>
-                  <li>{service?.subtext_9}</li>
-                </ul>
-                <h2>{service?.subhead_3}</h2>
-                <p>{service?.subtext_10}</p>
-                <ul className="service-details_list">
-                  <li>{service?.sublist_1}</li>
-                  <li>{service?.sublist_2}</li>
-                  <li>{service?.sublist_3}</li>
-                </ul>
-                <h2>{service?.subhead_4}</h2>
-                <p>{service?.subtext_11}</p>
-                <ul>
-                  <li>{service?.sublist_4}</li>
-                  <li>{service?.sublist_5}</li>
-                  <li>{service?.sublist_6}</li>
-                </ul>
-              </div>
-            </div>
-          )}
         </div>
       </div>
-    </section>
+
+      <div className="container">
+        {service.sections && (
+          <div className="service-detail-sections">
+            {service.sections.map(({ title, introduction, items, text, features, steps, faqs }) => (
+              <section className="service-detail-card" key={title}>
+                <h2>{title}</h2>
+                {introduction && <p>{introduction}</p>}
+                {items && (
+                  <ul className="service-detail-checklist">
+                    {items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                )}
+                {features && (
+                  <ul className="service-detail-features">
+                    {features.map(({ title, text }) => (
+                      <li key={title}>
+                        <h3>{title}</h3>
+                        <p>{text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {steps && (
+                  <ol className="service-detail-steps">
+                    {steps.map((step) => <li key={step}>{step}</li>)}
+                  </ol>
+                )}
+                {faqs && (
+                  <div className="service-detail-faq">
+                    {faqs.map(({ question, answer }) => (
+                      <details key={question}>
+                        <summary>{question}</summary>
+                        <p>{answer}</p>
+                      </details>
+                    ))}
+                  </div>
+                )}
+                {text && <p>{text}</p>}
+              </section>
+            ))}
+            {service.closing && (
+              <div className="service-detail-closing">
+                <p>{service.closing}</p>
+                <a className="service-detail-phone" href={servicePhoneLink}>
+                  <i className="bi bi-telephone" aria-hidden="true" />
+                  {servicePhone}
+                </a>
+              </div>
+            )}
+          </div>
+        )}
+
+        <nav className="service-detail-related" aria-labelledby="other-repair-services">
+          <h2 id="other-repair-services">Other repair services</h2>
+          <ul>
+            {services.filter(({ slug }) => slug !== service.slug).map(({ slug, name }) => (
+              <li key={slug}>
+                <Link href={`/services/${slug}`}>
+                  <ApplianceService iconKey={slug} width="32px" height="32px" />
+                  <span className="service-detail-related-name">{name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </main>
   );
 }

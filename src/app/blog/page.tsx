@@ -1,9 +1,8 @@
-import Hero from '@/sections/Hero/Hero';
-import React from 'react';
 import './blog.css';
 import { blogsShort } from '@/data/data';
 import Image from 'next/image';
 import Link from 'next/link';
+import BookOnline from '@/component/BookOnline/BookOnline';
 
 export const metadata = {
   title: 'Blog | Appliance Repair Tips & News | Pro Appliance Express',
@@ -46,37 +45,79 @@ export const metadata = {
 
 export default function Blog() {
   return (
-    <main id="main">
-      <Hero title="blog" />
-      <section className="blog">
+    <main id="main" className="blog-page">
+      <div className="blog-page-hero">
         <div className="container">
-          <div className="row">
-            {blogsShort.map((blogItem) => (
-              <div className="col-xl-6 col-lg-6" key={blogItem.id}>
-                <div className="blog-item">
-                  <div className="blog-item-img">
-                    <Image
-                      src={blogItem.imgUrl}
-                      alt={'blog img'}
-                      width={570}
-                      height={435}
-                      priority
-                    />
-                  </div>
-                  <div className="blog-item-content">
-                    <div className="blog-item-date">{blogItem.date}</div>
-                    <h3 className="blog-item-title">
-                      <Link href={`/blog/${blogItem.slug}`}>
-                        {blogItem.title}
-                      </Link>
-                    </h3>
-                    <div className="blog-item-desc">{blogItem.desc}</div>
-                    <div className="blog-btn-box">
-                      <Link href={`/blog/${blogItem.slug}`}>Read more</Link>
-                    </div>
-                  </div>
-                </div>
+          <nav className="blog-page-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <i className="bi bi-chevron-right" aria-hidden="true" />
+            <span aria-current="page">Blog</span>
+          </nav>
+
+          <div className="blog-page-intro">
+            <h1>Appliance Care &amp; Repair Insights</h1>
+            <Image
+              className="blog-page-photo"
+              src="/assets/img/blog-img/blog-2.jpg"
+              alt="Refrigerator maintenance and repair"
+              width={570}
+              height={435}
+              sizes="(min-width: 1400px) 625px, (min-width: 992px) 46vw, (min-width: 768px) 720px, 100vw"
+              priority
+            />
+            <div className="blog-page-summary">
+              <p>
+                Practical appliance care tips, troubleshooting guides, and
+                expert advice from the Pro Appliance Express team.
+              </p>
+              <div className="blog-page-actions">
+                <BookOnline />
+                <Link className="blog-page-services-link" href="/services">
+                  Explore our services
+                  <i className="bi bi-arrow-right" aria-hidden="true" />
+                </Link>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section className="blog" aria-labelledby="blog-list-heading">
+        <div className="container">
+          <header className="blog-list-heading">
+            <p className="blog-list-eyebrow">From our experts</p>
+            <h2 id="blog-list-heading">Latest articles</h2>
+          </header>
+          <div className="blog-grid">
+            {blogsShort.map((blogItem) => (
+              <article className="blog-item" key={blogItem.id}>
+                <Link
+                  className="blog-item-img"
+                  href={`/blog/${blogItem.slug}`}
+                  aria-label={`Read ${blogItem.title}`}
+                >
+                  <Image
+                    src={blogItem.imgUrl}
+                    alt=""
+                    width={570}
+                    height={435}
+                    sizes="(min-width: 992px) 50vw, (min-width: 600px) 50vw, 100vw"
+                  />
+                </Link>
+                <div className="blog-item-content">
+                  <time className="blog-item-date">{blogItem.date}</time>
+                  <h3 className="blog-item-title">
+                    <Link href={`/blog/${blogItem.slug}`}>
+                      {blogItem.title}
+                    </Link>
+                  </h3>
+                  <p className="blog-item-desc">{blogItem.desc}</p>
+                  <Link className="blog-item-link" href={`/blog/${blogItem.slug}`}>
+                    Read article
+                    <i className="bi bi-arrow-right" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
         </div>
