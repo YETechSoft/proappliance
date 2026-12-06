@@ -8,16 +8,16 @@ import { createBookingFormSchema, toApplianceKey, type BookingFormData, type Boo
 
 const contactFields = [
   ['name', 'Full name', 'text', 'name', 'Your name'],
-  ['phone', 'Phone number', 'tel', 'tel', '+1 (978) 555-0123'],
+  ['phone', 'Phone number', 'tel', 'tel', '10-digit US phone number'],
   ['email', 'Email address', 'email', 'email', 'you@example.com'],
 ] as const;
 
 const addressFields = [
-  ['address', 'Service address', 'text', 'street-address', '75 Wolcott St'],
-  ['unitOrApt', 'Unit or Apt (optional)', 'text', 'address-line2', 'Unit 2'],
-  ['city', 'City', 'text', 'address-level2', 'Malden'],
-  ['state', 'State', 'text', 'address-level1', 'MA'],
-  ['zip', 'Service ZIP code', 'text', 'postal-code', '02148'],
+  ['address', 'Service address', 'text', 'street-address', 'Street and number'],
+  ['unitOrApt', 'Unit or Apt (optional)', 'text', 'address-line2', 'Apt, unit, or suite'],
+  ['city', 'City', 'text', 'address-level2', 'City name'],
+  ['state', 'State', 'text', 'address-level1', '2-letter state code'],
+  ['zip', 'Service ZIP code', 'text', 'postal-code', '5-digit ZIP code'],
 ] as const;
 
 const applianceDetailFields = [
@@ -74,7 +74,7 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
       icon: 'error',
       titleText: label,
       text: name === 'zip'
-        ? 'Enter a 5-digit ZIP code, e.g. 02148.'
+        ? 'Enter a valid 5-digit ZIP code.'
         : message,
       confirmButtonText: 'Fix field',
       confirmButtonColor: '#00587c',

@@ -541,7 +541,7 @@ export const services: RepairService[] = [
     id: 6,
     slug: 'stove',
     name: 'Stove Repair',
-    imgUrl: '/assets/img/services/stove.jpg',
+    imgUrl: '/assets/img/services/stove.jpeg',
     title: 'Stove',
     introduction:
       'At Pro Appliance Express Repair Service, we understand that a malfunctioning stove can be a major inconvenience in your daily routine. That’s why our experienced technicians offer both regular maintenance and emergency repairs to address any issue with your stove, from faulty burners to broken controls. We also provide preventative maintenance to help extend the life of your appliance, and we’ll always offer a transparent and fair price quote before beginning any repairs. Plus, we’ll share tips on how to use your stove efficiently to avoid future problems. Trust us to get your stove back in working order so you can get back to cooking up your favorite meals.',
