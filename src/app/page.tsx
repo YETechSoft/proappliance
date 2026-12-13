@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import HeroHome from '@/sections/HeroHome/HeroHome';
 import OurServices from '@/sections/OurServices/OurServices';
 import './page.css';
@@ -8,6 +9,10 @@ import BrandsCarousel from '@/sections/BrandsRepair/BrandsCarousel';
 import ServiceRequest from '@/sections/ServiceRequest/ServiceRequest';
 import Pricing from '@/sections/Pricing/Pricing';
 import {getBookingOptions} from "@/lib/booking-options";
+
+export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.proapplianceexpress.com/' },
+};
 
 export default async function Home() {
     const {applianceTypes} = await getBookingOptions();

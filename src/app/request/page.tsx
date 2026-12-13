@@ -3,7 +3,10 @@ import './request.css';
 import Hero from '@/sections/Hero/Hero';
 import ServiceRequest from '@/sections/ServiceRequest/ServiceRequest';
 
+const pageUrl = 'https://www.proapplianceexpress.com/request';
+
 export const metadata = {
+  alternates: { canonical: pageUrl },
   title: 'Service Request | Pro Appliance Express',
   description:
     'Request fast and reliable appliance repair services in Boston, MA. Fill out our service request form and get a quick response from our expert team.',
@@ -21,7 +24,7 @@ export const metadata = {
     title: 'Service Request | Pro Appliance Express',
     description:
       'Need appliance repair in Boston? Submit a service request today and get fast, professional help.',
-    url: 'https://proapplianceexpress.com/request',
+    url: pageUrl,
     type: 'website',
     siteName: 'Pro Appliance Express',
     images: [

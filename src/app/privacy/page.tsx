@@ -2,7 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import './privacy.css';
 
+const pageUrl = 'https://www.proapplianceexpress.com/privacy';
+
 export const metadata = {
+  alternates: { canonical: pageUrl },
   title: 'Privacy Policy | Pro Appliance Express',
   description:
     'Learn how Pro Appliance Express collects, uses, and protects your personal information. Read our full privacy policy here.',
@@ -20,7 +23,7 @@ export const metadata = {
     title: 'Privacy Policy | Pro Appliance Express',
     description:
       'Read how we handle and protect your personal information when using Pro Appliance Express services in Boston, MA.',
-    url: 'https://proapplianceexpress.com/privacy',
+    url: pageUrl,
     type: 'website',
     siteName: 'Pro Appliance Express',
     images: [

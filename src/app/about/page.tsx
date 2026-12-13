@@ -3,7 +3,10 @@ import Link from 'next/link';
 import BookOnline from '@/component/BookOnline/BookOnline';
 import './about.css';
 
+const pageUrl = 'https://www.proapplianceexpress.com/about';
+
 export const metadata = {
+  alternates: { canonical: pageUrl },
   title: 'About Us | Pro Appliance Express',
   description:
     'Learn more about Pro Appliance Express and our trusted appliance repair services in Boston MA.',
@@ -18,7 +21,7 @@ export const metadata = {
     title: 'About Us | Pro Appliance Express',
     description:
       'Discover who we are at Pro Appliance Express — offering expert home appliance repairs across Boston MA.',
-    url: 'https://proapplianceexpress.com/about',
+    url: pageUrl,
     siteName: 'Pro Appliance Express',
     images: [
       {

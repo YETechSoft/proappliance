@@ -66,7 +66,7 @@ export default async function RootLayout({children,}: Readonly<{ children: React
           content="Get professional appliance repair services in Boston. Same day service available!"
         />
         <meta property="og:image" content="/og-image.jpg" />
-        <meta property="og:url" content="https://proapplianceexpress.com" />
+        <meta property="og:url" content="https://www.proapplianceexpress.com/" />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
@@ -87,7 +87,7 @@ export default async function RootLayout({children,}: Readonly<{ children: React
               '@type': 'LocalBusiness',
               name: 'Pro Appliance Express',
               image: 'https://proapplianceexpress.com/logo.png',
-              url: 'https://proapplianceexpress.com',
+              url: 'https://www.proapplianceexpress.com/',
               telephone: '+1-978-932-8806',
               address: {
                 '@type': 'PostalAddress',

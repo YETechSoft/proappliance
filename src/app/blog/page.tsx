@@ -4,7 +4,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import BookOnline from '@/component/BookOnline/BookOnline';
 
+const pageUrl = 'https://www.proapplianceexpress.com/blog';
+
 export const metadata = {
+  alternates: { canonical: pageUrl },
   title: 'Blog | Appliance Repair Tips & News | Pro Appliance Express',
   description:
     'Explore expert appliance repair tips, maintenance advice, and the latest updates from Pro Appliance Express. Stay informed and keep your home running smoothly!',
@@ -22,7 +25,7 @@ export const metadata = {
     title: 'Blog | Appliance Repair Tips & News',
     description:
       'Useful tips and updates on appliance care and repair. Learn from the experts at Pro Appliance Express.',
-    url: 'https://proapplianceexpress.com/blog',
+    url: pageUrl,
     type: 'website',
     siteName: 'Pro Appliance Express',
     images: [

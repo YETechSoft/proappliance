@@ -4,6 +4,7 @@ import { getBookingOptions } from '@/lib/booking-options';
 import './booking.css';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://www.proapplianceexpress.com/book-online' },
   title: 'Book Online | Pro Appliance Express',
   description: 'Request appliance repair, installation, or maintenance in Boston and nearby areas. Choose your appliance and contact Pro Appliance Express to arrange service.',
 };

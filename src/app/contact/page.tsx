@@ -3,7 +3,10 @@ import BookOnline from '@/component/BookOnline/BookOnline';
 import Link from 'next/link';
 import './contact.css';
 
+const pageUrl = 'https://www.proapplianceexpress.com/contact';
+
 export const metadata = {
+  alternates: { canonical: pageUrl },
   title: 'Contact Us | Pro Appliance Express - Boston Appliance Repair',
   description:
     'Need to schedule an appliance repair? Contact Pro Appliance Express in Boston by phone or email, or book your service online.',
@@ -21,7 +24,7 @@ export const metadata = {
     title: 'Contact Us | Pro Appliance Express',
     description:
       'Reach out to Pro Appliance Express in Boston for expert appliance repair services. We’re here to help!',
-    url: 'https://proapplianceexpress.com/contact',
+    url: pageUrl,
     type: 'website',
     siteName: 'Pro Appliance Express',
     images: [

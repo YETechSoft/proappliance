@@ -4,7 +4,10 @@ import BookOnline from '@/component/BookOnline/BookOnline';
 import BrandsRepair from '@/sections/BrandsRepair/BrandsRepair';
 import './brands.css';
 
+const pageUrl = 'https://www.proapplianceexpress.com/brands';
+
 export const metadata = {
+  alternates: { canonical: pageUrl },
   title: 'Brands We Repair | Pro Appliance Express - Boston, MA',
   description:
     'Pro Appliance Express repairs all major appliance brands including Samsung, LG, Whirlpool, GE, Bosch, Maytag, and more. Serving Boston and surrounding areas.',
@@ -24,7 +27,7 @@ export const metadata = {
     title: 'Brands We Repair | Pro Appliance Express',
     description:
       'We service a wide range of top appliance brands. Find out if your appliance brand is covered by our expert technicians in Boston.',
-    url: 'https://proapplianceexpress.com/brands',
+    url: pageUrl,
     type: 'website',
     siteName: 'Pro Appliance Express',
     images: [
