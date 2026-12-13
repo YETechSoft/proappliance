@@ -78,7 +78,8 @@
 .menu-header .close-icon {
   display: block;
 }
-.logo-text h1 {
+.logo-text .menu-brand-name {
+  display: block;
   margin: 0;
   color: var(--appliance-white);
   font-size: 22px;

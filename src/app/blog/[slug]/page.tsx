@@ -1,34 +1,54 @@
-'use client';
-
-import React, { useEffect, useState } from 'react';
-import { notFound, useParams } from 'next/navigation';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import LoadScreen from '@/component/LoadScreen/LoadScreen';
 import BookOnline from '@/component/BookOnline/BookOnline';
 import { blogs, blogsShort } from '@/data/data';
 import './blogdetail.css';
-import Head from 'next/head';
 
-export default function BlogPage() {
-  const params = useParams();
-  const [blog, setBlog] = useState<any | null>(null);
+type BlogPageProps = { params: Promise<{ slug: string }> };
 
-  useEffect(() => {
-    if (params?.slug) {
-      const foundBlog = blogs.find((item) => item.slug === params.slug);
-      if (foundBlog) {
-        setBlog(foundBlog);
-      } else {
-        notFound();
-      }
-    }
-  }, [params?.slug]);
+export function generateStaticParams() {
+  return blogs.map(({ slug }) => ({ slug }));
+}
 
-  if (!blog) return <LoadScreen />;
+export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const blog = blogs.find((article) => article.slug === slug);
+  if (!blog) notFound();
 
-  const url = `https://proapplianceexpress.com/blog/${blog.slug}`;
-  const imageUrl = blog.imgUrl || '/og-image.jpg';
+  const title = `${blog.title} | Pro Appliance Express Blog`;
+  const description = blog.metaDescription;
+  const url = `https://www.proapplianceexpress.com/blog/${blog.slug}`;
+  const image = new URL(blog.imgUrl, url).href;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      type: 'article',
+      images: [image],
+      siteName: 'Pro Appliance Express',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [image],
+      site: '@ProApplianceExpress',
+    },
+  };
+}
+
+export default async function BlogPage({ params }: BlogPageProps) {
+  const { slug } = await params;
+  const blog = blogs.find((article) => article.slug === slug);
+  if (!blog) notFound();
+
   const summary =
     blogsShort.find((blogItem) => blogItem.slug === blog.slug)?.desc ||
     blog.h2Title1_text ||
@@ -46,45 +66,6 @@ export default function BlogPage() {
 
   return (
     <main id="main" className="blogdetail">
-      <Head>
-        <title>{`${blog.title} | Pro Appliance Express Blog`}</title>
-        <meta
-          name="description"
-          content={
-            blog.description ||
-            'Explore expert tips and repair guides for your home appliances.'
-          }
-        />
-        <meta
-          property="og:title"
-          content={`${blog.title} | Pro Appliance Express Blog`}
-        />
-        <meta
-          property="og:description"
-          content={
-            blog.description ||
-            'Explore expert tips and repair guides for your home appliances.'
-          }
-        />
-        <meta property="og:url" content={url} />
-        <meta property="og:type" content="article" />
-        <meta property="og:image" content={imageUrl} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:site_name" content="Pro Appliance Express" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={blog.title} />
-        <meta
-          name="twitter:description"
-          content={
-            blog.description ||
-            'Explore expert tips and repair guides for your home appliances.'
-          }
-        />
-        <meta name="twitter:image" content={imageUrl} />
-        <meta name="twitter:site" content="@ProApplianceExpress" />
-      </Head>
-
       <div className="blogdetail-page-hero">
         <div className="container">
           <nav className="blogdetail-breadcrumb" aria-label="Breadcrumb">

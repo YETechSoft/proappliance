@@ -11,6 +11,8 @@ import Pricing from '@/sections/Pricing/Pricing';
 import {getBookingOptions} from "@/lib/booking-options";
 
 export const metadata: Metadata = {
+  title: 'Appliance Repair in Boston, MA | Pro Appliance Express',
+  description: 'Schedule appliance repair in Boston and nearby areas with Pro Appliance Express. We service refrigerators, washers, dryers, ovens, dishwashers, and more.',
   alternates: { canonical: 'https://www.proapplianceexpress.com/' },
 };
 
@@ -21,9 +23,11 @@ export default async function Home() {
       <HeroHome />
       <OurServices applianceTypes={applianceTypes} />
       <AboutUs />
-      <Suspense fallback={null}>
-        <GoogleReviews />
-      </Suspense>
+      <div id="customer-reviews">
+        <Suspense fallback={null}>
+          <GoogleReviews />
+        </Suspense>
+      </div>
       <div className="pricing-wrapper">
         <Pricing />
       </div>

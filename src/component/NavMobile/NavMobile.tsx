@@ -45,7 +45,7 @@ const NavMobile: React.FC<Props> = ({ navs, onClose, open }) => {
               }}
             >
               <div className="logo-text">
-                <h1>Pro Appliance Express</h1>
+                <span className="menu-brand-name">Pro Appliance Express</span>
               </div>
             </Link>
             <button

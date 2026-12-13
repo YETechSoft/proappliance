@@ -1,3 +1,7 @@
+#customer-reviews {
+  scroll-margin-top: 100px;
+}
+
 .request-wrapper {
   background-image: url('/assets/img/faq-one-bg.jpg');
   background-repeat: no-repeat;

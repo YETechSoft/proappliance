@@ -285,6 +285,7 @@ export const blogs = [
     date: 'March 24, 2024',
     slug: 'first-blog',
     title: 'Reducing Refrigerator Energy Consumption: Expert Tips and Tricks',
+    metaDescription: 'Learn how temperature settings, door seals, and routine maintenance can help your refrigerator use less energy and keep food cold.',
     h2Title1: 'Introduction',
     h2Title1_text:
       'Welcome to our comprehensive guide on reducing refrigerator energy consumption. At Pro Appliance Express, we understand the importance of energy efficiency in everyday appliances. In this article, we will share expert tips and tricks to help you minimize energy usage and optimize the performance of your refrigerator. By implementing these strategies, you can not only save money on your energy bills but also contribute to a greener environment.',
@@ -337,6 +338,7 @@ export const blogs = [
     date: 'January 18, 2025',
     slug: 'second-blog',
     title: 'How to Effectively Unclog a Dishwasher that Isn’t Draining',
+    metaDescription: 'Find out why your dishwasher is not draining and how to check the filter, drain hose, and common sources of clogs.',
     h3Title1_text:
       'At our company, we understand the frustration that arises when your dishwasher fails to drain properly. A clogged dishwasher can disrupt your daily routine and leave you with a pile of dirty dishes. In this comprehensive guide, we will provide you with step-by-step instructions on how to unclog your dishwasher effectively. By following these methods, you can restore your dishwasher’s functionality and ensure clean, spotless dishes every time.',
     h3Title2: 'Understanding the Causes of Dishwasher Clogs',
