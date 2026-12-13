@@ -37,11 +37,15 @@ export function getGoogleMapsUrl(placeId = process.env.GOOGLE_PLACES_ID?.trim())
   return mapsLink.href;
 }
 
+export function areGoogleReviewsDisabled() {
+  return process.env.GOOGLE_REVIEWS_DISABLED === 'true';
+}
+
 export async function getGoogleReviews() {
   const placeId = process.env.GOOGLE_PLACES_ID?.trim();
   const key = process.env.GOOGLE_PLACES_API_KEY?.trim();
   const fallback = { place: null, reviewsUrl: getGoogleMapsUrl(placeId) };
-  if (!placeId || !key) return fallback;
+  if (areGoogleReviewsDisabled() || !placeId || !key) return fallback;
 
   try {
     const response = await fetch(

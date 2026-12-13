@@ -5,7 +5,7 @@ import ReviewsCarousel from './ReviewsCarousel';
 export type GoogleReviewsData = Awaited<ReturnType<typeof getGoogleReviews>>;
 
 export default function GoogleReviewsPanel({ place, reviewsUrl }: GoogleReviewsData) {
-  const reviews = place?.reviews ?? [];
+  const reviews = place?.reviews.filter(review => review.rating >= 4) ?? [];
   const rating = place?.rating;
   const reviewCount = place?.userRatingCount;
   const hasRating = rating != null && reviewCount != null;
@@ -35,7 +35,7 @@ export default function GoogleReviewsPanel({ place, reviewsUrl }: GoogleReviewsD
             {(hasRating || reviews.length > 0) && (
               <div className="google-reviews-attribution">
                 <span translate="no">Google Maps</span>
-                {reviews.length > 0 && <span>Sorted by relevance</span>}
+                {reviews.length > 0 && <span>Showing 4- and 5-star reviews, sorted by relevance</span>}
                 {place?.attributions.map(({ provider, providerUri }) => (
                   providerUri ? <a key={provider} href={providerUri}>{provider}</a> : <span key={provider}>{provider}</span>
                 ))}

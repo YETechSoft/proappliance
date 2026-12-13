@@ -9,6 +9,11 @@ and admin backend as `PUBLIC_BOOKING_API_KEY`. This secret is never sent to the 
 
 ### Google reviews on the homepage
 
+For local development without Google Places or Elfsight requests, set
+`GOOGLE_REVIEWS_DISABLED=true` in `.env.development.local` and restart Next.js.
+The homepage shows a Google Maps link. Set the value to `false` for a live
+preview using the credentials below.
+
 Enable billing and Places API (New) in Google Cloud. Restrict the API key to
 Places API (New). Set these variables on the web host and redeploy. For local
 development, set them in `.env.local`.
