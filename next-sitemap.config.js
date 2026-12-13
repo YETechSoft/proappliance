@@ -2,7 +2,7 @@
 
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
-  siteUrl: 'https://proapplianceexpress.com',
+  siteUrl: 'https://www.proapplianceexpress.com',
   generateRobotsTxt: true,
   sitemapSize: 5000,
   additionalPaths: async () => [

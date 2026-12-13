@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   return {
     title: `${service.title} | Pro Appliance Express`,
     description: service.introduction.replaceAll('\n\n', ' '),
-    alternates: { canonical: `https://proapplianceexpress.com/services/${service.slug}` },
+    alternates: { canonical: `https://www.proapplianceexpress.com/services/${service.slug}` },
   };
 }
 

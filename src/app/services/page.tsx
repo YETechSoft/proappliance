@@ -9,6 +9,7 @@ export const metadata = {
   title: 'Appliance Repair Services in Boston | Pro Appliance Express',
   description:
     'Professional appliance repair services for refrigerators, ovens, washers, dryers & more. Trusted technicians in Boston. Book your repair today!',
+  alternates: { canonical: 'https://www.proapplianceexpress.com/services' },
   keywords: [
     'Appliance Repair Boston',
     'Washer repair',
@@ -25,7 +26,7 @@ export const metadata = {
     title: 'Appliance Repair Services in Boston | Pro Appliance Express',
     description:
       'Fast & reliable appliance repair services by Pro Appliance Express. Serving Boston with expert technicians and same-day service.',
-    url: 'https://proapplianceexpress.com/services',
+    url: 'https://www.proapplianceexpress.com/services',
     type: 'website',
     siteName: 'Pro Appliance Express',
     images: [
