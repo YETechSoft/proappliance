@@ -11,6 +11,8 @@ export default function HeroHome() {
         alt=""
         width={1920}
         height={914}
+        loading="eager"
+        fetchPriority="high"
         sizes="(min-width: 992px) 1px, 100vw"
       />
       <div className="container">

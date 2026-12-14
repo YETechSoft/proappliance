@@ -13,6 +13,10 @@ type ServicePageProps = { params: Promise<{ slug: string }> };
 const servicePhone = '+1 (978) 932-8806';
 const servicePhoneLink = 'tel:+19789328806';
 
+export function generateStaticParams() {
+  return services.map(({ slug }) => ({ slug }));
+}
+
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params;
   const service = services.find((entry) => entry.slug === slug);
