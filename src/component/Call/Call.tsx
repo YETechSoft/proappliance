@@ -10,11 +10,11 @@ export default function Call() {
       </div>
       <div className="tel-content">
         <p className="tel-sub-title">Need help? Talk to an expert</p>
-        <h4 className="tell-number">
+        <p className="tell-number">
           <a className="tel-link" href="tel:+19789328806">
             +1 (978) 932-8806
           </a>
-        </h4>
+        </p>
       </div>
     </div>
   );

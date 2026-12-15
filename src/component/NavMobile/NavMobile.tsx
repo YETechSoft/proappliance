@@ -151,13 +151,13 @@ const NavMobile: React.FC<Props> = ({ navs, onClose, open }) => {
               </a>
             </div>
             <div className="social-icons">
-              <a href="#">
+              <a href="#" aria-label="Facebook">
                 <Facebook width="20px" height="20px" />
               </a>
-              <a href="#">
+              <a href="#" aria-label="Instagram">
                 <i className="bi bi-instagram"></i>
               </a>
-              <a href="#">
+              <a href="#" aria-label="Google Maps">
                 <svg width="24px" height="24px" viewBox="0 0 24 24" fill="#fff">
                   <path
                     fillRule="evenodd"

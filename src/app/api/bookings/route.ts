@@ -4,16 +4,45 @@ import { getAdminApiUrl, getBookingOptions } from '@/lib/booking-options';
 
 export const runtime = 'nodejs';
 
+async function reportWebsiteFailure(apiKey: string | undefined, requestId: string, statusCode: number, message: string) {
+  if (!apiKey) {
+    console.error('Online booking configuration error:', message);
+    return;
+  }
+  try {
+    const response = await fetch(`${getAdminApiUrl()}/public/bookings/diagnostics`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Public-Booking-Key': apiKey },
+      body: JSON.stringify({ requestId, statusCode, message }),
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!response.ok) console.error('Could not report online booking failure:', response.status, message);
+  } catch (error) {
+    console.error('Could not report online booking failure:', message, error);
+  }
+}
+
 export async function POST(req: Request) {
   const apiKey = process.env.PUBLIC_BOOKING_API_KEY;
-  if (!apiKey) return NextResponse.json({ message: 'Booking service is not configured.' }, { status: 503 });
-
-  const options = await getBookingOptions();
-  const parsed = createBookingFormSchema(options).safeParse(await req.json().catch(() => null));
-  if (!parsed.success) return NextResponse.json({ message: 'Please check all required booking details.' }, { status: 400 });
+  if (!apiKey) {
+    console.error('Online booking service is not configured: PUBLIC_BOOKING_API_KEY is missing');
+    return NextResponse.json({ message: 'Booking service is not configured.' }, { status: 503 });
+  }
 
   const idempotencyKey = req.headers.get('Idempotency-Key');
-  if (!idempotencyKey) return NextResponse.json({ message: 'Please try submitting again.' }, { status: 400 });
+  const requestId = idempotencyKey || crypto.randomUUID();
+  const options = await getBookingOptions();
+  const parsed = createBookingFormSchema(options).safeParse(await req.json().catch(() => null));
+  if (!parsed.success) {
+    const fields = [...new Set(parsed.error.issues.map(issue => issue.path.join('.')).filter(Boolean))].join(', ');
+    await reportWebsiteFailure(apiKey, requestId, 400, `Website validation failed: ${fields || 'invalid request'}`);
+    return NextResponse.json({ message: 'Please check all required booking details.' }, { status: 400 });
+  }
+
+  if (!idempotencyKey) {
+    await reportWebsiteFailure(apiKey, requestId, 400, 'Missing Idempotency-Key');
+    return NextResponse.json({ message: 'Please try submitting again.' }, { status: 400 });
+  }
 
   try {
     const response = await fetch(`${getAdminApiUrl()}/public/bookings`, {
@@ -42,7 +71,9 @@ export async function POST(req: Request) {
     });
     const body = await response.json().catch(() => ({ message: 'Booking service error.' }));
     return NextResponse.json(body, { status: response.status });
-  } catch {
+  } catch (error) {
+    await reportWebsiteFailure(apiKey, requestId, 502,
+      error instanceof Error && error.name === 'TimeoutError' ? 'Admin API timed out' : 'Admin API unavailable');
     return NextResponse.json({ message: 'Booking service is temporarily unavailable.' }, { status: 502 });
   }
 }

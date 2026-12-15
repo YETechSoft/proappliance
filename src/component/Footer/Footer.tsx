@@ -59,7 +59,7 @@ export default function Footer() {
                 You can trust a professional with your appliances.
               </p>
               <div className="footer-socials">
-                <a href="#" className="footer-social-icon">
+                <a href="#" aria-label="Facebook" className="footer-social-icon">
                   <svg
                     viewBox="0 0 30 30"
                     width="20px"
@@ -69,10 +69,10 @@ export default function Footer() {
                     <path d="M12,27V15H8v-4h4V8.852C12,4.785,13.981,3,17.361,3c1.619,0,2.475,0.12,2.88,0.175V7h-2.305C16.501,7,16,7.757,16,9.291V11 h4.205l-0.571,4H16v12H12z" />
                   </svg>
                 </a>
-                <a href="" className="footer-social-icon">
+                <a href="" aria-label="Instagram" className="footer-social-icon">
                   <i className="bi bi-instagram"></i>
                 </a>
-                <a href="#" className="footer-social-icon">
+                <a href="#" aria-label="Google Maps" className="footer-social-icon">
                   <svg
                     width="24px"
                     height="24px"

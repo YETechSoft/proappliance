@@ -9,8 +9,8 @@ interface IProps {
 export default function SectionTitle({ tag, title }: IProps) {
   return (
     <div className="section-title">
-      <h6 className="section-title-tagline">{tag}</h6>
-      <h3 className="section-title-text">{title}</h3>
+      <p className="section-title-tagline">{tag}</p>
+      <h2 className="section-title-text">{title}</h2>
     </div>
   );
 }

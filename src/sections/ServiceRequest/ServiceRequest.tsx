@@ -96,9 +96,9 @@ export default function ServiceRequest({ custom }: IProps) {
         <div className="row">
           <div className="col-xl-6 col-lg-6">
             <div className="request-left">
-              <h3 className={`request-title ${custom ? 'custom-title' : ''}`}>
+              <h2 className={`request-title ${custom ? 'custom-title' : ''}`}>
                 Appliance Repair Specialist in Your Neighborhood
-              </h3>
+              </h2>
               <a
                 className={`request-call ${custom ? 'custom-call' : ''}`}
                 href="tel:+19789328806"
