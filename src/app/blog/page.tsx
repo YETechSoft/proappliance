@@ -101,7 +101,7 @@ export default function Blog() {
                 >
                   <Image
                     src={blogItem.imgUrl}
-                    alt=""
+                    alt={blogItem.title}
                     width={570}
                     height={435}
                     sizes="(min-width: 992px) 50vw, (min-width: 600px) 50vw, 100vw"

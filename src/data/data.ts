@@ -451,7 +451,7 @@ export const services: RepairService[] = [
     title:
       'Refrigerator Repair Services in Boston: Your Trusted Appliance Partner',
     introduction:
-      'Welcome to our expert refrigerator repair services in Houston! At Pro Appliance Express, we take immense pride in offering top-notch refrigerator repair solutions that prioritize efficiency, quality, and customer satisfaction.\n\nOur team of highly skilled technicians is dedicated to providing you with unparalleled service, ensuring your refrigerator is back to its optimal working condition in no time. Whether you’re dealing with cooling issues, strange noises, or any other refrigerator problem, you can rely on us to exceed your expectations.',
+      'Welcome to our expert refrigerator repair services in Boston! At Pro Appliance Express, we take immense pride in offering top-notch refrigerator repair solutions that prioritize efficiency, quality, and customer satisfaction.\n\nOur team of highly skilled technicians is dedicated to providing you with unparalleled service, ensuring your refrigerator is back to its optimal working condition in no time. Whether you’re dealing with cooling issues, strange noises, or any other refrigerator problem, you can rely on us to exceed your expectations.',
     sections: [
       {
         title: 'Why Choose Us for Refrigerator Repair?',

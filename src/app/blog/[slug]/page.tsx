@@ -206,7 +206,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                 >
                   <Image
                     src={relatedBlog.imgUrl}
-                    alt=""
+                    alt={relatedBlog.title}
                     width={570}
                     height={435}
                     sizes="(min-width: 768px) 50vw, 100vw"

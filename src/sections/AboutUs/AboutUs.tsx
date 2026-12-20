@@ -21,7 +21,11 @@ export default function AboutUs({ custom }: IPops) {
                       ? '/assets/img/about-one-img-2.jpg'
                       : '/assets/img/about-one-img-1.jpg'
                   }`}
-                  alt="About us"
+                  alt={
+                    custom
+                      ? 'Pro Appliance Express appliance technician at work'
+                      : 'Pro Appliance Express appliance repair technician'
+                  }
                   layout="intrinsic"
                   width={custom ? 600 : 365}
                   height={custom ? 750 : 541}

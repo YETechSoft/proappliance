@@ -46,7 +46,7 @@ export default function Footer() {
               <Link href="/" className="footer-logo d-flex align-items-center">
                 <Image
                   src={'/pro-logo-2.png'}
-                  alt="logo"
+                  alt="Pro Appliance Express"
                   layout="intrinsic"
                   width={365}
                   height={240}

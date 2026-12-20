@@ -10,6 +10,7 @@ import Footer from '@/component/Footer/Footer';
 import {navs, services} from "@/data/data";
 import {toApplianceKey} from "@/lib/booking";
 import {getBookingOptions} from "@/lib/booking-options";
+import { BUSINESS_ID, serializeJsonLd } from '@/lib/schema';
 
 const barlow = Barlow({
   subsets: ['latin'],
@@ -82,11 +83,12 @@ export default async function RootLayout({children,}: Readonly<{ children: React
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+            __html: serializeJsonLd({
               '@context': 'https://schema.org',
               '@type': 'LocalBusiness',
+              '@id': BUSINESS_ID,
               name: 'Pro Appliance Express',
-              image: 'https://proapplianceexpress.com/logo.png',
+              image: 'https://www.proapplianceexpress.com/logo.png',
               url: 'https://www.proapplianceexpress.com/',
               telephone: '+1-978-932-8806',
               address: {

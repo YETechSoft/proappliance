@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import BookOnline from '@/component/BookOnline/BookOnline';
 import ApplianceService from '@/component/Svg/ApplianceService';
 import { services } from '@/data/data';
+import { BUSINESS_ID, serializeJsonLd } from '@/lib/schema';
 import ServiceScroll from './ServiceScroll';
 import './servicedetail.css';
 
@@ -33,9 +34,28 @@ export default async function ServicesPage({ params }: ServicePageProps) {
   const { slug } = await params;
   const service = services.find((entry) => entry.slug === slug);
   if (!service) notFound();
+  const serviceUrl = `https://www.proapplianceexpress.com/services/${service.slug}`;
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${serviceUrl}#service`,
+    name: service.name,
+    serviceType: service.name,
+    description: service.introduction.replaceAll('\n\n', ' '),
+    url: serviceUrl,
+    provider: { '@id': BUSINESS_ID },
+    areaServed: {
+      '@type': 'AdministrativeArea',
+      name: 'Massachusetts',
+    },
+  };
 
   return (
     <main id="main" className="service-detail">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceSchema) }}
+      />
       <ServiceScroll slug={slug} />
 
       <div className="service-detail-hero">
