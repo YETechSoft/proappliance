@@ -45,6 +45,8 @@ const bookingMaxDate = () => {
   const date = new Date();
   return new Date(date.getFullYear(), date.getMonth() + 2, 0).toISOString().slice(0, 10);
 };
+const appointmentSlots = ['8AM-11AM', '9AM-12PM', '10AM-1PM', '11AM-2PM', '12PM-3PM', '1PM-4PM', '2PM-5PM', '3PM-6PM', '4PM-7PM', '5PM-8PM'];
+const formatAppointmentSlot = (slot: string) => slot.replace(/(\d+)(AM|PM)/g, '$1 $2').replace('-', ' – ');
 
 export default function BookingForm({ initialAppliance, options }: { initialAppliance: string; options: BookingOptions }) {
   const [createdOrderNumber, setCreatedOrderNumber] = useState<string | null>(null);
@@ -263,54 +265,68 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
           </div>
         </fieldset>
         <fieldset className="booking-section" data-step-active={step === 3}>
-          <legend><span>04</span> Choose your appointment</legend>
+          <legend className="booking-appointment-legend"><span>04</span> Choose your appointment</legend>
           <input id="booking-date" className="booking-date-input" type="hidden" {...register('scheduledDate')} />
-          <div className="booking-calendar" aria-label="Appointment calendar">
-            <div className="booking-calendar-header">
-              <strong>{calendarMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</strong>
-              <div>
-                <button type="button" aria-label="Previous month" disabled={calendarMonth <= minMonth}
-                  onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1))}>‹</button>
-                <button type="button" aria-label="Next month" disabled={calendarMonth >= maxMonth}
-                  onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1))}>›</button>
+          <div className="booking-appointment-grid">
+            <section className="booking-appointment-column booking-date-column" aria-labelledby="booking-date-heading">
+              <h3 id="booking-date-heading">Pick a date</h3>
+              <p>Select the day that works for you.</p>
+              <div className="booking-calendar" aria-label="Appointment calendar">
+                <div className="booking-calendar-header">
+                  <strong>{calendarMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</strong>
+                  <div>
+                    <button type="button" aria-label="Previous month" disabled={calendarMonth <= minMonth}
+                      onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1))}>‹</button>
+                    <button type="button" aria-label="Next month" disabled={calendarMonth >= maxMonth}
+                      onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1))}>›</button>
+                  </div>
+                </div>
+                <div className="booking-calendar-weekdays">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => <span key={day}>{day}</span>)}</div>
+                <div className="booking-calendar-grid">
+                  {calendarDays.map((day, index) => {
+                    if (!day) return <span key={`empty-${index}`} />;
+                    const date = localDateValue(calendarMonth.getFullYear(), calendarMonth.getMonth(), day);
+                    const disabled = date < today.toISOString().slice(0, 10);
+                    return <button key={date} type="button" disabled={disabled} aria-pressed={selectedDate === date}
+                      className={selectedDate === date ? 'selected' : ''} onClick={() => chooseDate(date)}>{day}</button>;
+                  })}
+                </div>
               </div>
-            </div>
-            <div className="booking-calendar-weekdays">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => <span key={day}>{day}</span>)}</div>
-            <div className="booking-calendar-grid">
-              {calendarDays.map((day, index) => {
-                if (!day) return <span key={`empty-${index}`} />;
-                const date = localDateValue(calendarMonth.getFullYear(), calendarMonth.getMonth(), day);
-                const disabled = date < today.toISOString().slice(0, 10);
-                return <button key={date} type="button" disabled={disabled} aria-pressed={selectedDate === date}
-                  className={selectedDate === date ? 'selected' : ''} onClick={() => chooseDate(date)}>{day}</button>;
-              })}
-            </div>
-          </div>
-          {errors.scheduledDate && <p className="booking-error" role="alert">{errors.scheduledDate.message}</p>}
-          {selectedDate && <>
-            <p className="booking-schedule-label">Choose an arrival window</p>
-            <div className="booking-options booking-slot-options">
-              {[...new Set(availability.flatMap(tech => tech.slots.map(slot => slot.timeSlot)))].map(slot => {
-                const available = availability.some(tech => tech.slots.some(item => item.timeSlot === slot && item.available));
-                return <label className="booking-option" key={slot} data-disabled={!available}>
-                  <input type="radio" value={slot} disabled={!available} {...register('timeRange')} />
-                  <span>{slot}{!available ? ' · Fully booked' : ''}</span>
-                </label>;
-              })}
-            </div>
-            {selectedTimeRange && <>
-              <p className="booking-schedule-label">Select a technician</p>
-              <div className="booking-options">
-                {availability.map(tech => {
-                  const slot = tech.slots.find(item => item.timeSlot === selectedTimeRange);
-                  return <label className="booking-option" key={tech.id} data-disabled={!slot?.available}>
-                    <input type="radio" value={tech.id} disabled={!slot?.available} {...register('technicianId', { valueAsNumber: true })} />
-                    <span>{tech.name}{!slot?.available ? ' · Booked' : ' · Available'}</span>
+              {errors.scheduledDate && <p className="booking-error" role="alert">{errors.scheduledDate.message}</p>}
+            </section>
+
+            <section className="booking-appointment-column" aria-labelledby="booking-time-heading">
+              <h3 id="booking-time-heading">Choose a time</h3>
+              <p>{selectedDate ? `Arrival windows for ${new Date(`${selectedDate}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}.` : 'Select a date to see available arrival windows.'}</p>
+              <div className="booking-slot-grid">
+                {appointmentSlots.map(slot => {
+                  const available = selectedDate && availability.some(tech => tech.slots.some(item => item.timeSlot === slot && item.available));
+                  return <label className="booking-slot-card" key={slot} data-disabled={!selectedDate || !available}>
+                    <input type="radio" value={slot} disabled={!selectedDate || !available} {...register('timeRange')} />
+                    <span><strong>{formatAppointmentSlot(slot)}</strong><small>{!selectedDate ? 'Choose a date first' : available ? 'Available' : 'Fully booked'}</small></span>
+                    {selectedTimeRange === slot && <i className="bi bi-check-circle-fill" aria-hidden="true" />}
                   </label>;
                 })}
               </div>
-            </>}
-          </>}
+            </section>
+
+            <section className="booking-appointment-column" aria-labelledby="booking-technician-heading">
+              <h3 id="booking-technician-heading">Select a technician</h3>
+              <p>{selectedTimeRange ? 'Availability for your selected time.' : 'Choose a time to see available technicians.'}</p>
+              {selectedTimeRange ? <div className="booking-technician-list">
+                {availability.map(tech => {
+                  const slot = tech.slots.find(item => item.timeSlot === selectedTimeRange);
+                  return <label className="booking-technician-card" key={tech.id} data-disabled={!slot?.available}>
+                    <input type="radio" value={tech.id} disabled={!slot?.available} {...register('technicianId', { setValueAs: value => Number(value) })} />
+                    <span className="booking-technician-check"><i className="bi bi-check" aria-hidden="true" /></span>
+                    <span><strong>{tech.name}</strong><small>Appliance technician</small></span>
+                    <em>{slot?.available ? 'Available' : 'Booked'}</em>
+                  </label>;
+                })}
+                <small className="booking-technician-count">{availability.filter(tech => tech.slots.find(item => item.timeSlot === selectedTimeRange)?.available).length} available · {availability.filter(tech => !tech.slots.find(item => item.timeSlot === selectedTimeRange)?.available).length} booked</small>
+              </div> : <div className="booking-empty-selection">Technicians will appear after you choose a time.</div>}
+            </section>
+          </div>
           {availabilityLoading && <p className="booking-note">Loading available technicians…</p>}
           {selectedDate && selectedTimeRange && selectedTechnician && <div className="booking-appointment-summary">
             <strong>Your visit</strong><span>{selectedDate} · {selectedTimeRange} · {selectedTechnician}</span>
