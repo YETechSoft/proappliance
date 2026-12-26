@@ -40,7 +40,6 @@ const validationFields = [
 
 const stepTitles = ['Service and appliance', 'Contact details', 'Service address', 'Appointment'];
 const lastStep = stepTitles.length - 1;
-const isMobileBooking = () => window.matchMedia('(max-width: 767px)').matches;
 const bookingMaxDate = () => {
   const date = new Date();
   return new Date(date.getFullYear(), date.getMonth() + 2, 0).toISOString().slice(0, 10);
@@ -114,10 +113,8 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
 
   const showValidationError = ([name, label, fieldStep]: typeof validationFields[number], message?: string) => {
     setSubmitError('');
-    if (isMobileBooking()) {
-      setStep(fieldStep);
-      if (name === 'message' || applianceDetailFields.some(([fieldName]) => fieldName === name)) setDetailsOpen(true);
-    }
+    setStep(fieldStep);
+    if (name === 'message' || applianceDetailFields.some(([fieldName]) => fieldName === name)) setDetailsOpen(true);
     void Swal.fire({
       icon: 'error',
       titleText: label,
@@ -177,7 +174,7 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
   });
 
   const handleFormSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
-    if (!isMobileBooking() || step === lastStep) {
+    if (step === lastStep) {
       await submitForm(event);
       return;
     }
@@ -213,7 +210,7 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
 
   return (
     <form ref={formRef} className="booking-form" onSubmit={handleFormSubmit} noValidate>
-      <div className="booking-progress booking-mobile-only">
+      <div className="booking-progress">
         <p>Step {step + 1} of {stepTitles.length}</p>
         <h2 ref={stepHeadingRef} tabIndex={-1} aria-live="polite">{stepTitles[step]}</h2>
       </div>
@@ -246,7 +243,7 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
             <div className="booking-field-group" data-step-active={step === 1}>
               {renderFields(contactFields)}
             </div>
-            <div className="booking-field-group" data-step-active={step === lastStep}>
+            <div className="booking-field-group" data-step-active={step === 2}>
               {renderFields(addressFields)}
               <button type="button" className="booking-details-toggle booking-mobile-only" aria-expanded={detailsOpen}
                 aria-controls="booking-appliance-details" onClick={() => setDetailsOpen(!detailsOpen)}>
@@ -337,11 +334,11 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
           {submitError && <p className="booking-error booking-submit-error" role="alert">{submitError}</p>}
         </div>
         <div className="booking-actions">
-          {step > 0 && <button className="booking-previous booking-mobile-only" type="button" onClick={() => goToStep(step - 1)}>Back</button>}
+          {step > 0 && <button className="booking-previous" type="button" onClick={() => goToStep(step - 1)}>Back</button>}
           <button className="booking-submit" type="submit" disabled={isSubmitting} aria-busy={isSubmitting}>
             {step === lastStep || isSubmitting
               ? (isSubmitting ? 'Sending request…' : 'Send service request')
-              : <><span className="booking-desktop-only">Send service request</span><span className="booking-mobile-only">Continue</span></>}
+              : 'Continue'}
             <i className="bi bi-arrow-right" aria-hidden="true" />
           </button>
         </div>

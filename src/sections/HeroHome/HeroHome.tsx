@@ -8,11 +8,11 @@ export default function HeroHome() {
     <div className="herohome">
       <Image
         className="herohome-image"
-        src="/assets/img/slider/main-slider-bg.jpg"
+        src="/assets/img/slider/main-slider-bg.webp"
         alt=""
         width={1920}
         height={914}
-        loading="eager"
+        priority
         fetchPriority="high"
         sizes="100vw"
       />

@@ -2,6 +2,11 @@
 .booking-main { max-width: 1280px; margin: auto; padding: 28px 32px 32px; }
 .booking-title { font-size: clamp(28px, 3vw, 38px); font-weight: 800; margin: 0 0 18px; letter-spacing: -1px; }
 .booking-fields, .booking-section { border: 0; padding: 0; margin: 0; min-width: 0; }
+.booking-form [data-step-active='false'] { display: none; }
+.booking-progress { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #dce3eb; }
+.booking-progress p { margin: 0 0 6px; color: #52677b; font-size: 14px; font-weight: 600; }
+.booking-progress h2 { margin: 0; font-size: 23px; font-weight: 700; }
+.booking-progress h2:focus { outline: none; }
 .booking-section { margin-bottom: 24px; }
 .booking-section legend { float: none; width: auto; display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font-size: 17px; font-weight: 700; text-transform: uppercase; }
 .booking-section legend > span { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; background: #e2edf4; border-radius: 50%; font-size: 12px; color: #38617a; }
@@ -81,6 +86,7 @@
 .booking-note { max-width: 680px; color: #657186; font-size: 13px; line-height: 1.7; margin-bottom: 20px; }
 .booking-submit { width: 100%; max-width: 460px; display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 60px; padding: 16px 24px; border: 0; border-radius: 16px; background: var(--appliance-primary); color: #fff; font-weight: 700; font-size: 16px; text-transform: uppercase; transition: background-color .15s; }
 .booking-actions { display: flex; justify-content: flex-end; }
+.booking-previous { min-height: 60px; margin-right: 12px; border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px 24px; color: var(--appliance-black); background: #fff; font-weight: 700; }
 .booking-submit:hover { background: #008fc9; }
 .booking-submit:focus-visible, .booking-page a:focus-visible { outline: 3px solid var(--appliance-primary); outline-offset: 4px; }
 .booking-fields:disabled { opacity: .65; }

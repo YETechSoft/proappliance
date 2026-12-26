@@ -56,7 +56,7 @@ export const createBookingFormSchema = (options: BookingOptions) => z.object({
   ...contactFields,
   ...createBookingDetailsSchema(options).shape,
   message: z.string().trim().max(3000),
-  technicianId: z.number().int().positive('Choose a technician.'),
+  technicianId: z.coerce.number().int().positive('Choose a technician.'),
   scheduledDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Choose a date.'),
   timeRange: z.string().min(1, 'Choose a time.'),
 });
