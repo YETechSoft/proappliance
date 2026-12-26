@@ -25,12 +25,12 @@ export default function OurServices({ directory = false, applianceTypes }: OurSe
       icon: <ApplianceService iconKey={iconKey} />,
       image: detail?.imgUrl,
       link: detail ? `/services/${slug}` : `/book-online?appliance=${encodeURIComponent(slug)}`,
-      action: detail ? 'Read more' : 'Book online',
+      action: detail?.name ?? `Book ${name} repair online`,
     };
   }) ?? featuredServices.map(service => ({
     ...service,
     image: detailsBySlug.get(toApplianceKey(service.name))?.imgUrl,
-    action: 'Read more',
+    action: detailsBySlug.get(toApplianceKey(service.name))?.name ?? `${service.name} Repair`,
   }));
 
   return (

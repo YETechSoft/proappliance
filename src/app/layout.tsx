@@ -2,6 +2,7 @@ import 'bootstrap-icons/font/bootstrap-icons.css';
 import 'bootstrap/dist/css/bootstrap.css';
 
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import Header from '@/component/Header/Header';
 import './globals.css';
 import Footer from '@/component/Footer/Footer';
@@ -9,6 +10,8 @@ import {navs, services} from "@/data/data";
 import {toApplianceKey} from "@/lib/booking";
 import {getBookingOptions} from "@/lib/booking-options";
 import { BUSINESS_ID, serializeJsonLd } from '@/lib/schema';
+
+const GOOGLE_TAG_MANAGER_ID = 'GTM-WH6T54VF';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.proapplianceexpress.com'),
@@ -38,6 +41,9 @@ export default async function RootLayout({children,}: Readonly<{ children: React
   return (
     <html lang="en">
       <head>
+        <Script id="google-tag-manager" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GOOGLE_TAG_MANAGER_ID}');`}
+        </Script>
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
         <meta name="theme-color" content="#ffffff" />
         {/* SEO Meta Tags */}
@@ -92,7 +98,7 @@ export default async function RootLayout({children,}: Readonly<{ children: React
               priceRange: '$$',
               openingHours: ['Mo-Su 08:00-20:00'],
               description:
-                'Professional appliance repair services across Massachusetts, specializing in fridges, washers, dryers, ovens, and more.',
+                'Pro Appliance Express provides residential and commercial appliance repair in Malden, Boston, Medford, Somerville, Cambridge, Everett, Woburn, and nearby communities. Services include refrigerator, freezer, washer, dryer, dishwasher, oven, stove, microwave, and garbage disposal repair.',
               areaServed: {
                 '@type': 'Place',
                 address: {
@@ -106,6 +112,15 @@ export default async function RootLayout({children,}: Readonly<{ children: React
         ></script>
       </head>
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GOOGLE_TAG_MANAGER_ID}`}
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <Header navs={navigation} />
         {children}
         <Footer />
