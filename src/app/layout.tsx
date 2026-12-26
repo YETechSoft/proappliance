@@ -3,7 +3,6 @@ import 'bootstrap/dist/css/bootstrap.css';
 import 'aos/dist/aos.css';
 
 import type { Metadata } from 'next';
-import { Barlow, Roboto } from 'next/font/google';
 import Header from '@/component/Header/Header';
 import './globals.css';
 import Footer from '@/component/Footer/Footer';
@@ -11,17 +10,6 @@ import {navs, services} from "@/data/data";
 import {toApplianceKey} from "@/lib/booking";
 import {getBookingOptions} from "@/lib/booking-options";
 import { BUSINESS_ID, serializeJsonLd } from '@/lib/schema';
-
-const barlow = Barlow({
-  subsets: ['latin'],
-  // Keep only the weights used by the site's typography; this reduces the
-  // initial font payload on mobile without changing the visual hierarchy.
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-});
-const roboto = Roboto({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '700'],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.proapplianceexpress.com'),
@@ -118,7 +106,7 @@ export default async function RootLayout({children,}: Readonly<{ children: React
           }}
         ></script>
       </head>
-      <body className={`${barlow.className} ${roboto.className}`}>
+      <body>
         <Header navs={navigation} />
         {children}
         <Footer />
