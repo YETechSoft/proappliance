@@ -50,7 +50,6 @@ export default function Footer() {
                   layout="intrinsic"
                   width={365}
                   height={240}
-                  priority
                 />
               </Link>
             </div>

@@ -401,7 +401,7 @@ export const blogs = [
     h3Title5Text:
       'By following the steps outlined in this guide, you can effectively unclog your dishwasher and restore its optimal performance. Remember to perform regular maintenance, such as cleaning the drain filter and inspecting the drain hose, to prevent future clogs. If you encounter persistent clogging issues or need further assistance, it’s advisable to consult a professional dishwasher repair service. With these proactive measures, you can ensure a smoothly running dishwasher that consistently provides clean and sparkling dishes.',
     h3Title5Text2:
-      'Pro Appliance Express offers dishwasher repair in Boston MS. Fill out our online form for all your appliance repair needs at +1 (945) 333-5363.',
+      'Pro Appliance Express offers dishwasher repair in Boston, MA. Fill out our online form for all your appliance repair needs at +1 (978) 932-8806.',
   },
 ];
 

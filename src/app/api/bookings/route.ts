@@ -66,6 +66,9 @@ export async function POST(req: Request) {
         state: parsed.data.state,
         zip: parsed.data.zip,
         message: parsed.data.message,
+        technicianId: parsed.data.technicianId,
+        scheduledDate: parsed.data.scheduledDate,
+        timeRange: parsed.data.timeRange,
       }),
       signal: AbortSignal.timeout(20000),
     });
@@ -75,5 +78,20 @@ export async function POST(req: Request) {
     await reportWebsiteFailure(apiKey, requestId, 502,
       error instanceof Error && error.name === 'TimeoutError' ? 'Admin API timed out' : 'Admin API unavailable');
     return NextResponse.json({ message: 'Booking service is temporarily unavailable.' }, { status: 502 });
+  }
+}
+
+export async function GET(req: Request) {
+  const apiKey = process.env.PUBLIC_BOOKING_API_KEY;
+  const date = new URL(req.url).searchParams.get('date');
+  if (!apiKey || !date) return NextResponse.json({ message: 'Date is required.' }, { status: 400 });
+  try {
+    const response = await fetch(`${getAdminApiUrl()}/public/bookings/availability?date=${encodeURIComponent(date)}`, {
+      headers: { 'X-Public-Booking-Key': apiKey },
+      signal: AbortSignal.timeout(10000),
+    });
+    return NextResponse.json(await response.json(), { status: response.status });
+  } catch {
+    return NextResponse.json({ message: 'Availability service is temporarily unavailable.' }, { status: 502 });
   }
 }

@@ -1,5 +1,5 @@
 .pricing {
-  padding: 0 0 72px;
+  padding: 72px 0;
   background-color: #061f31;
   color: var(--appliance-white);
 }
@@ -202,7 +202,7 @@
 
 @media only screen and (max-width: 767px) {
   .pricing {
-    padding-bottom: 54px;
+    padding: 54px 0;
   }
 
   .pricing-shell {

@@ -18,7 +18,7 @@ export default function ServiceCardMedia({ image, icon }: {
           src={image}
           alt=""
           draggable={false}
-          loading="eager"
+          loading="lazy"
           fill
           sizes="(min-width: 1200px) 310px, (min-width: 992px) 30vw, (min-width: 576px) 46vw, 82vw"
           onError={() => setFailedImage(image)}

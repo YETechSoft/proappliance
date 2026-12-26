@@ -29,7 +29,6 @@ export default function AboutUs({ custom }: IPops) {
                   layout="intrinsic"
                   width={custom ? 600 : 365}
                   height={custom ? 750 : 541}
-                  priority
                 />
               </div>
             </div>
@@ -47,7 +46,7 @@ export default function AboutUs({ custom }: IPops) {
                 top-quality appliance repair services to our valued customers.
               </p>
               <p className={`aboutus-text ${custom && 'custom-text'}`}>
-                At ProAppline Express, we understand the importance of having
+                At Pro Appliance Express, we understand the importance of having
                 functioning appliances in your home or business. That’s why we
                 work hard to ensure that your appliances are running smoothly
                 and efficiently, so that you can focus on the more important
@@ -64,7 +63,7 @@ export default function AboutUs({ custom }: IPops) {
               {custom && (
                 <>
                   <p className={`aboutus-text ${custom && 'custom-text'}`}>
-                    At ProAlliance Express, we pride ourselves on our commitment
+                    At Pro Appliance Express, we pride ourselves on our commitment
                     to customer satisfaction. We believe that honesty,
                     integrity, and professionalism are the keys to building
                     strong, long-lasting relationships with our customers. We

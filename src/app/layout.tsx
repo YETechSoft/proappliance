@@ -14,14 +14,17 @@ import { BUSINESS_ID, serializeJsonLd } from '@/lib/schema';
 
 const barlow = Barlow({
   subsets: ['latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  // Keep only the weights used by the site's typography; this reduces the
+  // initial font payload on mobile without changing the visual hierarchy.
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
 });
 const roboto = Roboto({
   subsets: ['latin'],
-  weight: ['100', '300', '400', '500', '700', '900'],
+  weight: ['300', '400', '500', '700'],
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.proapplianceexpress.com'),
   title: 'Pro Appliance Express',
   description:
     'Best Appliance Repair Services in Boston MA | Pro Appliance Express',

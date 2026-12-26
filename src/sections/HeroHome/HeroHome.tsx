@@ -13,7 +13,7 @@ export default function HeroHome() {
         height={914}
         loading="eager"
         fetchPriority="high"
-        sizes="(min-width: 992px) 1px, 100vw"
+        sizes="100vw"
       />
       <div className="container">
         <div className="row">

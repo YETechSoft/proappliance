@@ -32,31 +32,58 @@ const validationFields = [
   ...addressFields.map(([name, label]) => [name, label, 2] as const),
   ...applianceDetailFields.map(([name, label]) => [name, label, 2] as const),
   ['message', 'Problem description', 2],
+  ['scheduledDate', 'Appointment date', 3],
+  ['timeRange', 'Appointment time', 3],
+  ['technicianId', 'Technician', 3],
 ] as const;
 
-const stepTitles = ['Service and appliance', 'Contact details', 'Service address'];
+const stepTitles = ['Service and appliance', 'Contact details', 'Service address', 'Appointment'];
 const lastStep = stepTitles.length - 1;
 const isMobileBooking = () => window.matchMedia('(max-width: 767px)').matches;
+const bookingMaxDate = () => {
+  const date = new Date();
+  return new Date(date.getFullYear(), date.getMonth() + 2, 0).toISOString().slice(0, 10);
+};
 
 export default function BookingForm({ initialAppliance, options }: { initialAppliance: string; options: BookingOptions }) {
   const [createdOrderNumber, setCreatedOrderNumber] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState('');
   const [step, setStep] = useState(0);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [availability, setAvailability] = useState<{ id: number; name: string; slots: { timeSlot: string; available: boolean; past: boolean }[] }[]>([]);
+  const [availabilityLoading, setAvailabilityLoading] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const stepHeadingRef = useRef<HTMLHeadingElement>(null);
   const idempotencyKey = useRef<string | null>(null);
   const selectedAppliance = options.applianceTypes.find(item => toApplianceKey(item.name) === toApplianceKey(initialAppliance))?.name ?? '';
   const schema = useMemo(() => createBookingFormSchema(options), [options]);
-  const { register, handleSubmit, reset, trigger, getFieldState, formState: { errors, isSubmitting } } = useForm<BookingFormData>({
+  const { register, handleSubmit, reset, trigger, getFieldState, watch, setValue, formState: { errors, isSubmitting } } = useForm<BookingFormData>({
     resolver: zodResolver(schema),
     shouldFocusError: false,
     defaultValues: {
       service: options.serviceTypes[0] ?? '',
       appliance: selectedAppliance,
       name: '', phone: '', email: '', brand: '', model: '', address: '', unitOrApt: '', city: '', state: '', zip: '', message: '',
+      technicianId: 0, scheduledDate: '', timeRange: '',
     },
   });
+  const selectedDate = watch('scheduledDate');
+  const selectedTimeRange = watch('timeRange');
+  const selectedTechnicianId = watch('technicianId');
+
+  const loadAvailability = async (date: string) => {
+    if (!date) return;
+    setAvailabilityLoading(true);
+    try {
+      const response = await fetch(`/api/bookings/availability?date=${date}`);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Could not load availability');
+      setAvailability(data.technicians || []);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Could not load availability');
+      setAvailability([]);
+    } finally { setAvailabilityLoading(false); }
+  };
 
   const goToStep = (nextStep: number) => {
     setStep(nextStep);
@@ -214,6 +241,39 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
               </div>
             </div>
           </div>
+        </fieldset>
+        <fieldset className="booking-section" data-step-active={step === 3}>
+          <legend><span>04</span> Choose your appointment</legend>
+          <div className="booking-field">
+            <label htmlFor="booking-date">Appointment date</label>
+            <input id="booking-date" type="date" min={new Date().toISOString().slice(0, 10)} max={bookingMaxDate()}
+              {...register('scheduledDate', { onChange: (event) => { setValue('timeRange', ''); setValue('technicianId', 0); void loadAvailability(event.target.value); } })} />
+          </div>
+          {selectedDate && <>
+            <p className="booking-schedule-label">Choose an arrival window</p>
+            <div className="booking-options booking-slot-options">
+              {[...new Set(availability.flatMap(tech => tech.slots.map(slot => slot.timeSlot)))].map(slot => {
+                const available = availability.some(tech => tech.slots.some(item => item.timeSlot === slot && item.available));
+                return <label className="booking-option" key={slot} data-disabled={!available}>
+                  <input type="radio" value={slot} disabled={!available} {...register('timeRange')} />
+                  <span>{slot}{!available ? ' · Fully booked' : ''}</span>
+                </label>;
+              })}
+            </div>
+            {selectedTimeRange && <>
+              <p className="booking-schedule-label">Select a technician</p>
+              <div className="booking-options">
+                {availability.map(tech => {
+                  const slot = tech.slots.find(item => item.timeSlot === selectedTimeRange);
+                  return <label className="booking-option" key={tech.id} data-disabled={!slot?.available}>
+                    <input type="radio" value={tech.id} disabled={!slot?.available} {...register('technicianId', { valueAsNumber: true })} />
+                    <span>{tech.name}{!slot?.available ? ' · Booked' : ' · Available'}</span>
+                  </label>;
+                })}
+              </div>
+            </>}
+          </>}
+          {availabilityLoading && <p className="booking-note">Loading available technicians…</p>}
         </fieldset>
         <div data-step-active={step === lastStep}>
           <p className="booking-note">By submitting, you agree to be contacted about this service request. We’ll confirm availability with you before scheduling a visit.</p>
