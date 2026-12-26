@@ -94,7 +94,7 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
     if (!date) return;
     setAvailabilityLoading(true);
     try {
-      const response = await fetch(`/api/bookings/availability?date=${date}`);
+      const response = await fetch(`/api/bookings?date=${encodeURIComponent(date)}`);
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Could not load availability');
       setAvailability(data.technicians || []);
