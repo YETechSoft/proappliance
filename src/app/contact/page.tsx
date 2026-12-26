@@ -2,6 +2,7 @@ import Facebook from '@/component/Svg/Facebook';
 import BookOnline from '@/component/BookOnline/BookOnline';
 import Link from 'next/link';
 import './contact.css';
+import { BUSINESS_PHONE, BUSINESS_PHONE_LINK } from '@/lib/business';
 
 const pageUrl = 'https://www.proapplianceexpress.com/contact';
 
@@ -73,9 +74,9 @@ export default function Contact() {
               </p>
               <div className="contact-page-actions">
                 <BookOnline />
-                <a className="contact-page-phone" href="tel:+19789328806">
+                <a className="contact-page-phone" href={BUSINESS_PHONE_LINK}>
                   <i className="bi bi-telephone" aria-hidden="true" />
-                  +1 (978) 932-8806
+                  {BUSINESS_PHONE}
                 </a>
               </div>
             </div>
@@ -117,7 +118,7 @@ export default function Contact() {
                 <i className="bi bi-telephone-inbound" />
               </span>
               <h3>Call us</h3>
-              <a href="tel:+19789328806">+1 (978) 932-8806</a>
+              <a href={BUSINESS_PHONE_LINK}>{BUSINESS_PHONE}</a>
             </li>
           </ul>
         </section>

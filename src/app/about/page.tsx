@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import BookOnline from '@/component/BookOnline/BookOnline';
 import './about.css';
+import { BUSINESS_PHONE, BUSINESS_PHONE_LINK } from '@/lib/business';
 
 const pageUrl = 'https://www.proapplianceexpress.com/about';
 
@@ -111,9 +112,9 @@ export default function About() {
 
           <section className="about-page-contact">
             <h2>Need an appliance repaired?</h2>
-            <a className="about-page-link" href="tel:+19789328806">
+            <a className="about-page-link" href={BUSINESS_PHONE_LINK}>
               <i className="bi bi-telephone" aria-hidden="true" />
-              +1 (978) 932-8806
+              {BUSINESS_PHONE}
             </a>
           </section>
         </div>

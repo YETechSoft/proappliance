@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { navs } from '@/data/data';
 import Facebook from '../Svg/Facebook';
 import type {NavigationItems} from "@/data/data";
+import { BUSINESS_PHONE, BUSINESS_PHONE_LINK } from '@/lib/business';
 
 type Props = {
   navs: NavigationItems;
@@ -145,9 +146,9 @@ const NavMobile: React.FC<Props> = ({ navs, onClose, open }) => {
                 <i className="bi bi-envelope-fill"></i>
                 <span>proapplianceexpress@gmail.com</span>
               </a>
-              <a className="contacts-icon" href="tel:+19789328806">
+              <a className="contacts-icon" href={BUSINESS_PHONE_LINK}>
                 <i className="bi bi-telephone-fill"></i>
-                <span>+1 (978) 932-8806</span>
+                <span>{BUSINESS_PHONE}</span>
               </a>
             </div>
             <div className="social-icons">

@@ -5,14 +5,12 @@ import { notFound } from 'next/navigation';
 import BookOnline from '@/component/BookOnline/BookOnline';
 import ApplianceService from '@/component/Svg/ApplianceService';
 import { services } from '@/data/data';
+import { BUSINESS_PHONE, BUSINESS_PHONE_LINK } from '@/lib/business';
 import { BUSINESS_ID, serializeJsonLd } from '@/lib/schema';
 import ServiceScroll from './ServiceScroll';
 import './servicedetail.css';
 
 type ServicePageProps = { params: Promise<{ slug: string }> };
-
-const servicePhone = '+1 (978) 932-8806';
-const servicePhoneLink = 'tel:+19789328806';
 
 export function generateStaticParams() {
   return services.map(({ slug }) => ({ slug }));
@@ -85,9 +83,9 @@ export default async function ServicesPage({ params }: ServicePageProps) {
               ))}
               <div className="service-detail-actions">
                 <BookOnline appliance={service.slug} />
-                <a className="service-detail-phone" href={servicePhoneLink}>
+                <a className="service-detail-phone" href={BUSINESS_PHONE_LINK}>
                   <i className="bi bi-telephone" aria-hidden="true" />
-                  {servicePhone}
+                  {BUSINESS_PHONE}
                 </a>
               </div>
             </div>
@@ -138,9 +136,9 @@ export default async function ServicesPage({ params }: ServicePageProps) {
             {service.closing && (
               <div className="service-detail-closing">
                 <p>{service.closing}</p>
-                <a className="service-detail-phone" href={servicePhoneLink}>
+                <a className="service-detail-phone" href={BUSINESS_PHONE_LINK}>
                   <i className="bi bi-telephone" aria-hidden="true" />
-                  {servicePhone}
+                  {BUSINESS_PHONE}
                 </a>
               </div>
             )}

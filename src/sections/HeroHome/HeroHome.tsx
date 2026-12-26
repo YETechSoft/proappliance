@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import './herohome.css';
 import BookOnline from '@/component/BookOnline/BookOnline';
+import { BUSINESS_PHONE, BUSINESS_PHONE_LINK } from '@/lib/business';
 
 export default function HeroHome() {
   return (
@@ -26,8 +27,8 @@ export default function HeroHome() {
                 Trust Pro Appliance Express for All Your Repair Needs
               </p>
               <div className="hero-btnbox">
-                <a className="hero-phone" href="tel:+19789328806">
-                  <span>+1 (978) 932-8806</span>
+                <a className="hero-phone" href={BUSINESS_PHONE_LINK}>
+                  <span>{BUSINESS_PHONE}</span>
                 </a>
                 <BookOnline />
               </div>

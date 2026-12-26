@@ -3,6 +3,7 @@ import Link from 'next/link';
 import BookOnline from '@/component/BookOnline/BookOnline';
 import OurServices from '@/sections/OurServices/OurServices';
 import { getBookingOptions } from '@/lib/booking-options';
+import { BUSINESS_PHONE, BUSINESS_PHONE_LINK } from '@/lib/business';
 import './services.css';
 
 export const metadata = {
@@ -74,9 +75,9 @@ export default async function Services() {
               <p>We repair refrigerators, ovens, washers, dryers, and other household appliances in Boston and the surrounding area.</p>
               <div className="services-page-actions">
                 <BookOnline />
-                <a className="services-page-phone" href="tel:+19789328806">
+                <a className="services-page-phone" href={BUSINESS_PHONE_LINK}>
                   <i className="bi bi-telephone" aria-hidden="true" />
-                  +1 (978) 932-8806
+                  {BUSINESS_PHONE}
                 </a>
               </div>
             </div>

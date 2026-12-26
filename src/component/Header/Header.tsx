@@ -9,6 +9,7 @@ import NavMobile from '../NavMobile/NavMobile';
 import Image from 'next/image';
 import BookOnline from '../BookOnline/BookOnline';
 import type {NavigationItems} from "@/data/data";
+import { BUSINESS_PHONE, BUSINESS_PHONE_LINK } from '@/lib/business';
 
 const Header = ({navs}: {navs:NavigationItems}) => {
   const pathname = usePathname();
@@ -53,9 +54,9 @@ const Header = ({navs}: {navs:NavigationItems}) => {
           </Link>
           <Nav navs={navs} />
           <div className="header-actions">
-            <a className="header-phone" href="tel:+19789328806">
+            <a className="header-phone" href={BUSINESS_PHONE_LINK}>
               <i className="bi bi-telephone-fill" aria-hidden="true" />
-              <span>+1 (978) 932-8806</span>
+              <span>{BUSINESS_PHONE}</span>
             </a>
             <BookOnline />
           </div>
@@ -83,7 +84,7 @@ const Header = ({navs}: {navs:NavigationItems}) => {
       {pathname !== '/book-online' && (
         <nav className="mobile-booking-bar" aria-label="Book a repair or call us">
           <BookOnline />
-          <a className="mobile-booking-call" href="tel:+19789328806">
+          <a className="mobile-booking-call" href={BUSINESS_PHONE_LINK}>
             <i className="bi bi-telephone-fill" aria-hidden="true" />
             <span>Call Now</span>
           </a>

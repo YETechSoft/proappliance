@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Swal from 'sweetalert2';
 import './servicerequest.css';
+import { BUSINESS_PHONE, BUSINESS_PHONE_LINK } from '@/lib/business';
 
 interface IProps {
   custom?: boolean;
@@ -101,9 +102,9 @@ export default function ServiceRequest({ custom }: IProps) {
               </h2>
               <a
                 className={`request-call ${custom ? 'custom-call' : ''}`}
-                href="tel:+19789328806"
+                href={BUSINESS_PHONE_LINK}
               >
-                +1 (978) 932-8806
+                {BUSINESS_PHONE}
               </a>
             </div>
           </div>

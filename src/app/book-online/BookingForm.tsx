@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Swal from 'sweetalert2';
 import { createBookingFormSchema, toApplianceKey, type BookingFormData, type BookingOptions } from '@/lib/booking';
+import { BUSINESS_PHONE } from '@/lib/business';
 
 const contactFields = [
   ['name', 'Full name', 'text', 'name', 'Your name'],
@@ -47,11 +48,13 @@ const bookingMaxDate = () => {
 
 export default function BookingForm({ initialAppliance, options }: { initialAppliance: string; options: BookingOptions }) {
   const [createdOrderNumber, setCreatedOrderNumber] = useState<string | null>(null);
+  const [createdAppointment, setCreatedAppointment] = useState<{ date: string; time: string; technician: string } | null>(null);
   const [submitError, setSubmitError] = useState('');
   const [step, setStep] = useState(0);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [availability, setAvailability] = useState<{ id: number; name: string; slots: { timeSlot: string; available: boolean; past: boolean }[] }[]>([]);
   const [availabilityLoading, setAvailabilityLoading] = useState(false);
+  const [calendarMonth, setCalendarMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const formRef = useRef<HTMLFormElement>(null);
   const stepHeadingRef = useRef<HTMLHeadingElement>(null);
   const idempotencyKey = useRef<string | null>(null);
@@ -70,6 +73,22 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
   const selectedDate = watch('scheduledDate');
   const selectedTimeRange = watch('timeRange');
   const selectedTechnicianId = watch('technicianId');
+  const selectedTechnician = availability.find(tech => tech.id === selectedTechnicianId)?.name ?? '';
+  const today = new Date();
+  const minMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  const maxMonth = new Date(today.getFullYear(), today.getMonth() + 1, 1);
+  const calendarDays = (() => {
+    const firstWeekday = (calendarMonth.getDay() + 6) % 7;
+    const daysInMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 0).getDate();
+    return [...Array(firstWeekday).fill(null), ...Array.from({ length: daysInMonth }, (_, index) => index + 1)];
+  })();
+  const localDateValue = (year: number, month: number, day: number) => `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+  const chooseDate = (date: string) => {
+    setValue('scheduledDate', date, { shouldValidate: true });
+    setValue('timeRange', '', { shouldValidate: false });
+    setValue('technicianId', 0, { shouldValidate: false });
+    void loadAvailability(date);
+  };
 
   const loadAvailability = async (date: string) => {
     if (!date) return;
@@ -136,6 +155,7 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
       const data = await response.json();
       if (!response.ok || !data.orderNumber) throw new Error(data.message || 'Submission failed');
       setCreatedOrderNumber(data.orderNumber);
+      setCreatedAppointment({ date: values.scheduledDate, time: values.timeRange, technician: selectedTechnician });
       idempotencyKey.current = null;
       setStep(0);
       setDetailsOpen(false);
@@ -143,7 +163,7 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
     } catch (error) {
       setSubmitError(error instanceof Error && error.message !== 'Submission failed'
         ? error.message
-        : 'We couldn’t create your order. Please try again or call +1 (978) 932-8806. Your details have been kept.');
+        : `We couldn’t create your order. Please try again or call ${BUSINESS_PHONE}. Your details have been kept.`);
     } finally {
       window.clearTimeout(timeout);
     }
@@ -184,7 +204,7 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
     <section className="booking-success" role="status" aria-live="polite">
       <i className="bi bi-check-circle-fill" aria-hidden="true" />
       <h2>Your order has been created.</h2>
-      <p>Order #{createdOrderNumber} is now in our system with New status. Our team will contact you to confirm the appointment details.</p>
+      <p>Order #{createdOrderNumber} is confirmed for {createdAppointment?.date}, {createdAppointment?.time} with {createdAppointment?.technician}.</p>
       <button type="button" className="booking-submit" onClick={() => setCreatedOrderNumber(null)}>Create another request</button>
     </section>
   );
@@ -244,11 +264,29 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
         </fieldset>
         <fieldset className="booking-section" data-step-active={step === 3}>
           <legend><span>04</span> Choose your appointment</legend>
-          <div className="booking-field">
-            <label htmlFor="booking-date">Appointment date</label>
-            <input id="booking-date" type="date" min={new Date().toISOString().slice(0, 10)} max={bookingMaxDate()}
-              {...register('scheduledDate', { onChange: (event) => { setValue('timeRange', ''); setValue('technicianId', 0); void loadAvailability(event.target.value); } })} />
+          <input id="booking-date" className="booking-date-input" type="hidden" {...register('scheduledDate')} />
+          <div className="booking-calendar" aria-label="Appointment calendar">
+            <div className="booking-calendar-header">
+              <strong>{calendarMonth.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</strong>
+              <div>
+                <button type="button" aria-label="Previous month" disabled={calendarMonth <= minMonth}
+                  onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1))}>‹</button>
+                <button type="button" aria-label="Next month" disabled={calendarMonth >= maxMonth}
+                  onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1))}>›</button>
+              </div>
+            </div>
+            <div className="booking-calendar-weekdays">{['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(day => <span key={day}>{day}</span>)}</div>
+            <div className="booking-calendar-grid">
+              {calendarDays.map((day, index) => {
+                if (!day) return <span key={`empty-${index}`} />;
+                const date = localDateValue(calendarMonth.getFullYear(), calendarMonth.getMonth(), day);
+                const disabled = date < today.toISOString().slice(0, 10);
+                return <button key={date} type="button" disabled={disabled} aria-pressed={selectedDate === date}
+                  className={selectedDate === date ? 'selected' : ''} onClick={() => chooseDate(date)}>{day}</button>;
+              })}
+            </div>
           </div>
+          {errors.scheduledDate && <p className="booking-error" role="alert">{errors.scheduledDate.message}</p>}
           {selectedDate && <>
             <p className="booking-schedule-label">Choose an arrival window</p>
             <div className="booking-options booking-slot-options">
@@ -274,6 +312,9 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
             </>}
           </>}
           {availabilityLoading && <p className="booking-note">Loading available technicians…</p>}
+          {selectedDate && selectedTimeRange && selectedTechnician && <div className="booking-appointment-summary">
+            <strong>Your visit</strong><span>{selectedDate} · {selectedTimeRange} · {selectedTechnician}</span>
+          </div>}
         </fieldset>
         <div data-step-active={step === lastStep}>
           <p className="booking-note">By submitting, you agree to be contacted about this service request. We’ll confirm availability with you before scheduling a visit.</p>

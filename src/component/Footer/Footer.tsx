@@ -2,6 +2,7 @@ import React from 'react';
 import './footer.css';
 import Link from 'next/link';
 import Image from 'next/image';
+import { BUSINESS_PHONE, BUSINESS_PHONE_LINK } from '@/lib/business';
 
 export default function Footer() {
   return (
@@ -31,8 +32,8 @@ export default function Footer() {
               <i className="bi bi-telephone"></i>
               <p className="item-content">
                 <span>Call us on:</span>
-                <a href="tel:+19789328806" className="item-tel">
-                  +1 (978) 932-8806
+                <a href={BUSINESS_PHONE_LINK} className="item-tel">
+                  {BUSINESS_PHONE}
                 </a>
               </p>
             </div>
@@ -120,7 +121,7 @@ export default function Footer() {
                   <Link href={'/request'}>Service Request</Link>
                 </li>
                 <li>
-                  <a href="tel:+19789328806">Customer Support</a>
+                  <a href={BUSINESS_PHONE_LINK}>Customer Support</a>
                 </li>
                 <li>
                   <Link href={'/contact'}>Contact us</Link>
