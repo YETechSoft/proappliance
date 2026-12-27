@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState, type FormEventHandler } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEventHandler } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Swal from 'sweetalert2';
@@ -75,6 +75,12 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
   const selectedTimeRange = watch('timeRange');
   const selectedTechnicianId = watch('technicianId');
   const selectedTechnician = availability.find(tech => tech.id === selectedTechnicianId)?.name ?? '';
+  useEffect(() => {
+    const technician = selectedTimeRange
+      ? availability.find(tech => tech.slots.some(slot => slot.timeSlot === selectedTimeRange && slot.available))
+      : undefined;
+    setValue('technicianId', technician?.id ?? 0, { shouldValidate: true });
+  }, [availability, selectedTimeRange, setValue]);
   const today = new Date();
   const minMonth = new Date(today.getFullYear(), today.getMonth(), 1);
   const maxMonth = new Date(today.getFullYear(), today.getMonth() + 1, 1);
@@ -307,26 +313,10 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
               </div>
             </section>
 
-            <section className="booking-appointment-column" aria-labelledby="booking-technician-heading">
-              <h3 id="booking-technician-heading">Select a technician</h3>
-              <p>{selectedTimeRange ? 'Availability for your selected time.' : 'Choose a time to see available technicians.'}</p>
-              {selectedTimeRange ? <div className="booking-technician-list">
-                {availability.map(tech => {
-                  const slot = tech.slots.find(item => item.timeSlot === selectedTimeRange);
-                  return <label className="booking-technician-card" key={tech.id} data-disabled={!slot?.available}>
-                    <input type="radio" value={tech.id} disabled={!slot?.available} {...register('technicianId', { setValueAs: value => Number(value) })} />
-                    <span className="booking-technician-check"><i className="bi bi-check" aria-hidden="true" /></span>
-                    <span><strong>{tech.name}</strong><small>Appliance technician</small></span>
-                    <em>{slot?.available ? 'Available' : 'Booked'}</em>
-                  </label>;
-                })}
-                <small className="booking-technician-count">{availability.filter(tech => tech.slots.find(item => item.timeSlot === selectedTimeRange)?.available).length} available · {availability.filter(tech => !tech.slots.find(item => item.timeSlot === selectedTimeRange)?.available).length} booked</small>
-              </div> : <div className="booking-empty-selection">Technicians will appear after you choose a time.</div>}
-            </section>
           </div>
-          {availabilityLoading && <p className="booking-note">Loading available technicians…</p>}
+          {availabilityLoading && <p className="booking-note">Loading available times…</p>}
           {selectedDate && selectedTimeRange && selectedTechnician && <div className="booking-appointment-summary">
-            <strong>Your visit</strong><span>{selectedDate} · {selectedTimeRange} · {selectedTechnician}</span>
+            <strong>Your visit</strong><span>{selectedDate} · {selectedTimeRange}</span>
           </div>}
         </fieldset>
         <div data-step-active={step === lastStep}>

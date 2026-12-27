@@ -35,7 +35,7 @@
 .booking-calendar-grid button.selected { background: var(--appliance-primary); color: #fff; font-weight: 700; }
 .booking-calendar-grid button:disabled { color: #c0c8c3; cursor: not-allowed; }
 .booking-appointment-legend { display: none !important; }
-.booking-appointment-grid { display: grid; grid-template-columns: 1.05fr 1.35fr 1.25fr; border: 1px solid #dce6ee; border-radius: 18px; background: #fff; overflow: hidden; }
+.booking-appointment-grid { display: grid; grid-template-columns: 1.05fr 1.35fr; border: 1px solid #dce6ee; border-radius: 18px; background: #fff; overflow: hidden; }
 .booking-appointment-column { min-width: 0; padding: 26px 28px 24px; border-right: 1px solid #dce6ee; }
 .booking-appointment-column:last-child { border-right: 0; }
 .booking-appointment-column h3 { margin: 0 0 7px; font-size: 21px; font-weight: 700; color: var(--appliance-black); }
