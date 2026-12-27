@@ -7,6 +7,7 @@ import ApplianceService from '@/component/Svg/ApplianceService';
 import { services } from '@/data/data';
 import { BUSINESS_PHONE, BUSINESS_PHONE_LINK } from '@/lib/business';
 import { BUSINESS_ID, serializeJsonLd } from '@/lib/schema';
+import BookingPromo from '@/component/BookingPromo/BookingPromo';
 import ServiceScroll from './ServiceScroll';
 import './servicedetail.css';
 
@@ -81,6 +82,7 @@ export default async function ServicesPage({ params }: ServicePageProps) {
               {service.introduction.split('\n\n').map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
+              <BookingPromo />
               <div className="service-detail-actions">
                 <BookOnline appliance={service.slug} />
                 <a className="service-detail-phone" href={BUSINESS_PHONE_LINK}>

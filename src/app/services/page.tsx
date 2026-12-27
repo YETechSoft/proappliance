@@ -4,6 +4,7 @@ import BookOnline from '@/component/BookOnline/BookOnline';
 import OurServices from '@/sections/OurServices/OurServices';
 import { getBookingOptions } from '@/lib/booking-options';
 import { BUSINESS_PHONE, BUSINESS_PHONE_LINK } from '@/lib/business';
+import BookingPromo from '@/component/BookingPromo/BookingPromo';
 import './services.css';
 
 export const metadata = {
@@ -73,6 +74,7 @@ export default async function Services() {
             />
             <div className="services-page-summary">
               <p>We repair refrigerators, ovens, washers, dryers, and other household appliances in Boston and the surrounding area.</p>
+              <BookingPromo />
               <div className="services-page-actions">
                 <BookOnline />
                 <a className="services-page-phone" href={BUSINESS_PHONE_LINK}>

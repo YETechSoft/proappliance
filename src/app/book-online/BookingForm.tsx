@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import Swal from 'sweetalert2';
 import { createBookingFormSchema, toApplianceKey, type BookingFormData, type BookingOptions } from '@/lib/booking';
 import { BUSINESS_PHONE } from '@/lib/business';
+import { trackAnalyticsEvent } from '@/lib/analytics';
 
 const contactFields = [
   ['name', 'Full name', 'text', 'name', 'Your name'],
@@ -160,6 +161,10 @@ export default function BookingForm({ initialAppliance, options }: { initialAppl
       const data = await response.json();
       if (!response.ok || !data.orderNumber) throw new Error(data.message || 'Submission failed');
       setCreatedOrderNumber(data.orderNumber);
+      trackAnalyticsEvent('online_booking_submitted', {
+        order_number: data.orderNumber,
+        promotion: 'ONLINE_REPAIR_DISCOUNT',
+      });
       setCreatedAppointment({ date: values.scheduledDate, time: values.timeRange, technician: selectedTechnician });
       idempotencyKey.current = null;
       setStep(0);

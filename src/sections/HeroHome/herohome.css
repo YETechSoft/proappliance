@@ -44,8 +44,11 @@
 }
 .herohome .hero-btnbox a {
   position: relative;
-  display: inline;
-  max-width: 215px;
+  display: inline-flex;
+  width: fit-content;
+  max-width: none;
+  align-items: center;
+  justify-content: center;
   color: var(--appliance-white);
   border-radius: 30px;
   background-color: var(--appliance-primary);
@@ -55,6 +58,7 @@
   text-transform: uppercase;
   text-align: center;
   font-weight: 700;
+  white-space: nowrap;
   transition: all 0.4s ease;
   overflow: hidden;
 }

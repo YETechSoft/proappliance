@@ -2,6 +2,7 @@ import Image from 'next/image';
 import './herohome.css';
 import BookOnline from '@/component/BookOnline/BookOnline';
 import { BUSINESS_PHONE, BUSINESS_PHONE_LINK } from '@/lib/business';
+import BookingPromo from '@/component/BookingPromo/BookingPromo';
 
 export default function HeroHome() {
   return (
@@ -20,6 +21,7 @@ export default function HeroHome() {
         <div className="row">
           <div className="col-xl-7 col-lg-8 col-md-9">
             <div className="herohome-content">
+              <BookingPromo />
               <h1 className="hero-title">
                 Swift Solutions for Appliance Repair
               </h1>
